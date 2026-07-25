@@ -1,0 +1,983 @@
+Training Log  |  2026-06-22 11:48:28
+======================================================================
+Device: cuda
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU
+Model: MembraneNet
+Parameters: 6,661,911 (6.66M)
+Encoder channels: [32, 64, 128, 256]
+Bottleneck: embed=256, heads=4, window=8
+Train samples: 801, Val samples: 89
+Batch size: 8
+Epochs: 200, Early stop patience: 50
+Optimizer: AdamW, LR: 5e-05, Weight decay: 0.0001
+Scheduler: CosineAnnealingLR, Warmup: 10 epochs, T_max: 190, eta_min: 1e-07
+Loss weights: L1=1.0, SSIM=0.1, ColorLab=0.1, Edge=0.05
+AMP: False, Gradient clip: 0.5
+Output strategy: Direct prediction (Conv + Sigmoid), color_prior disabled
+----------------------------------------------------------------------
+Starting training from scratch.
+
+Training: epochs 1 -> 200
+Batch size: 8, LR: 5e-05, AMP: False
+Warmup: 10 epochs, Scheduler: CosineAnnealing
+Resume: enabled (checkpoint saved every epoch)
+------------------------------------------------------------
+  Epoch   1 | Batch   20/100 | Loss: 0.2781 | L1: 0.2044 | SSIM: 0.4709 | Color: 0.1074
+  Epoch   1 | Batch   40/100 | Loss: 0.2920 | L1: 0.2017 | SSIM: 0.6072 | Color: 0.1020
+  Epoch   1 | Batch   60/100 | Loss: 0.2933 | L1: 0.2087 | SSIM: 0.5751 | Color: 0.1047
+  Epoch   1 | Batch   80/100 | Loss: 0.2942 | L1: 0.2064 | SSIM: 0.5916 | Color: 0.1168
+  Epoch   1 | Batch  100/100 | Loss: 0.2528 | L1: 0.1755 | SSIM: 0.5206 | Color: 0.1080
+Epoch   1/200 | Loss: 0.2961 | L1: 0.2089 | LR: 9.50e-06 | Time: 239.8s
+  Epoch   2 | Batch   20/100 | Loss: 0.2752 | L1: 0.1759 | SSIM: 0.6591 | Color: 0.1031
+  Epoch   2 | Batch   40/100 | Loss: 0.2761 | L1: 0.1806 | SSIM: 0.6364 | Color: 0.0776
+  Epoch   2 | Batch   60/100 | Loss: 0.2703 | L1: 0.1782 | SSIM: 0.6138 | Color: 0.0802
+  Epoch   2 | Batch   80/100 | Loss: 0.2622 | L1: 0.1939 | SSIM: 0.4643 | Color: 0.1127
+  Epoch   2 | Batch  100/100 | Loss: 0.2226 | L1: 0.1480 | SSIM: 0.5203 | Color: 0.0754
+Epoch   2/200 | Loss: 0.2664 | L1: 0.1824 | LR: 1.40e-05 | Time: 232.7s
+  Epoch   3 | Batch   20/100 | Loss: 0.2510 | L1: 0.1723 | SSIM: 0.5244 | Color: 0.1018
+  Epoch   3 | Batch   40/100 | Loss: 0.2480 | L1: 0.1601 | SSIM: 0.5879 | Color: 0.0992
+  Epoch   3 | Batch   60/100 | Loss: 0.2280 | L1: 0.1544 | SSIM: 0.4891 | Color: 0.0739
+  Epoch   3 | Batch   80/100 | Loss: 0.2297 | L1: 0.1435 | SSIM: 0.5707 | Color: 0.0933
+  Epoch   3 | Batch  100/100 | Loss: 0.2560 | L1: 0.1657 | SSIM: 0.5687 | Color: 0.1231
+Epoch   3/200 | Loss: 0.2384 | L1: 0.1589 | LR: 1.85e-05 | Time: 235.3s
+  Epoch   4 | Batch   20/100 | Loss: 0.2052 | L1: 0.1272 | SSIM: 0.5026 | Color: 0.0753
+  Epoch   4 | Batch   40/100 | Loss: 0.2142 | L1: 0.1356 | SSIM: 0.4927 | Color: 0.1174
+  Epoch   4 | Batch   60/100 | Loss: 0.2102 | L1: 0.1482 | SSIM: 0.3923 | Color: 0.1052
+  Epoch   4 | Batch   80/100 | Loss: 0.1846 | L1: 0.1160 | SSIM: 0.4486 | Color: 0.0861
+  Epoch   4 | Batch  100/100 | Loss: 0.2152 | L1: 0.1417 | SSIM: 0.4497 | Color: 0.0989
+Epoch   4/200 | Loss: 0.2148 | L1: 0.1439 | LR: 2.30e-05 | Time: 235.3s
+  Epoch   5 | Batch   20/100 | Loss: 0.2613 | L1: 0.1794 | SSIM: 0.5215 | Color: 0.0901
+  Epoch   5 | Batch   40/100 | Loss: 0.2080 | L1: 0.1446 | SSIM: 0.3926 | Color: 0.0851
+  Epoch   5 | Batch   60/100 | Loss: 0.2067 | L1: 0.1325 | SSIM: 0.4612 | Color: 0.1116
+  Epoch   5 | Batch   80/100 | Loss: 0.1923 | L1: 0.1279 | SSIM: 0.4058 | Color: 0.0839
+  Epoch   5 | Batch  100/100 | Loss: 0.1993 | L1: 0.1370 | SSIM: 0.3833 | Color: 0.1107
+Epoch   5/200 | Loss: 0.1980 | L1: 0.1326 | LR: 2.75e-05 | Time: 235.6s
+  Val | Loss: 0.2076 | PSNR: 15.73 dB | SSIM: 0.4962
+  [BEST] New best model at epoch 5 (PSNR: 15.73 dB, SSIM: 0.4962)
+  Epoch   6 | Batch   20/100 | Loss: 0.2039 | L1: 0.1362 | SSIM: 0.4396 | Color: 0.1009
+  Epoch   6 | Batch   40/100 | Loss: 0.2480 | L1: 0.1780 | SSIM: 0.4751 | Color: 0.0929
+  Epoch   6 | Batch   60/100 | Loss: 0.1834 | L1: 0.1189 | SSIM: 0.4181 | Color: 0.0774
+  Epoch   6 | Batch   80/100 | Loss: 0.1888 | L1: 0.1234 | SSIM: 0.3959 | Color: 0.0882
+  Epoch   6 | Batch  100/100 | Loss: 0.1775 | L1: 0.1121 | SSIM: 0.4100 | Color: 0.0764
+Epoch   6/200 | Loss: 0.1880 | L1: 0.1259 | LR: 3.20e-05 | Time: 235.9s
+  Epoch   7 | Batch   20/100 | Loss: 0.1769 | L1: 0.1136 | SSIM: 0.4028 | Color: 0.0617
+  Epoch   7 | Batch   40/100 | Loss: 0.1744 | L1: 0.1140 | SSIM: 0.3756 | Color: 0.0850
+  Epoch   7 | Batch   60/100 | Loss: 0.1754 | L1: 0.1101 | SSIM: 0.4135 | Color: 0.0805
+  Epoch   7 | Batch   80/100 | Loss: 0.1607 | L1: 0.0999 | SSIM: 0.3649 | Color: 0.1070
+  Epoch   7 | Batch  100/100 | Loss: 0.1579 | L1: 0.1058 | SSIM: 0.3189 | Color: 0.0706
+Epoch   7/200 | Loss: 0.1826 | L1: 0.1232 | LR: 3.65e-05 | Time: 235.8s
+  Epoch   8 | Batch   20/100 | Loss: 0.1743 | L1: 0.1249 | SSIM: 0.3019 | Color: 0.0787
+  Epoch   8 | Batch   40/100 | Loss: 0.1456 | L1: 0.0900 | SSIM: 0.3506 | Color: 0.0688
+  Epoch   8 | Batch   60/100 | Loss: 0.1537 | L1: 0.1028 | SSIM: 0.2993 | Color: 0.0851
+  Epoch   8 | Batch   80/100 | Loss: 0.1630 | L1: 0.1118 | SSIM: 0.3055 | Color: 0.0704
+  Epoch   8 | Batch  100/100 | Loss: 0.2039 | L1: 0.1477 | SSIM: 0.3549 | Color: 0.0795
+Epoch   8/200 | Loss: 0.1795 | L1: 0.1209 | LR: 4.10e-05 | Time: 235.9s
+  Epoch   9 | Batch   20/100 | Loss: 0.1672 | L1: 0.1251 | SSIM: 0.2671 | Color: 0.0805
+  Epoch   9 | Batch   40/100 | Loss: 0.1647 | L1: 0.1037 | SSIM: 0.3761 | Color: 0.0822
+  Epoch   9 | Batch   60/100 | Loss: 0.1987 | L1: 0.1494 | SSIM: 0.3146 | Color: 0.0836
+  Epoch   9 | Batch   80/100 | Loss: 0.1262 | L1: 0.0826 | SSIM: 0.2575 | Color: 0.0668
+  Epoch   9 | Batch  100/100 | Loss: 0.1870 | L1: 0.1282 | SSIM: 0.3599 | Color: 0.0877
+Epoch   9/200 | Loss: 0.1722 | L1: 0.1163 | LR: 4.55e-05 | Time: 235.4s
+  Epoch  10 | Batch   20/100 | Loss: 0.1660 | L1: 0.1185 | SSIM: 0.2920 | Color: 0.0731
+  Epoch  10 | Batch   40/100 | Loss: 0.1326 | L1: 0.0946 | SSIM: 0.2194 | Color: 0.0758
+  Epoch  10 | Batch   60/100 | Loss: 0.1637 | L1: 0.1068 | SSIM: 0.3431 | Color: 0.0648
+  Epoch  10 | Batch   80/100 | Loss: 0.1403 | L1: 0.0952 | SSIM: 0.2500 | Color: 0.0851
+  Epoch  10 | Batch  100/100 | Loss: 0.1395 | L1: 0.0937 | SSIM: 0.2664 | Color: 0.0783
+Epoch  10/200 | Loss: 0.1697 | L1: 0.1160 | LR: 5.00e-05 | Time: 235.5s
+  Val | Loss: 0.1791 | PSNR: 16.62 dB | SSIM: 0.5754
+  [BEST] New best model at epoch 10 (PSNR: 16.62 dB, SSIM: 0.5754)
+  Epoch  11 | Batch   20/100 | Loss: 0.1548 | L1: 0.1031 | SSIM: 0.3012 | Color: 0.0851
+  Epoch  11 | Batch   40/100 | Loss: 0.1730 | L1: 0.1165 | SSIM: 0.3539 | Color: 0.0907
+  Epoch  11 | Batch   60/100 | Loss: 0.1764 | L1: 0.1137 | SSIM: 0.3656 | Color: 0.0871
+  Epoch  11 | Batch   80/100 | Loss: 0.1612 | L1: 0.1149 | SSIM: 0.2671 | Color: 0.1010
+  Epoch  11 | Batch  100/100 | Loss: 0.1779 | L1: 0.1297 | SSIM: 0.2977 | Color: 0.0606
+Epoch  11/200 | Loss: 0.1661 | L1: 0.1144 | LR: 5.00e-05 | Time: 235.1s
+  Epoch  12 | Batch   20/100 | Loss: 0.1738 | L1: 0.1215 | SSIM: 0.3308 | Color: 0.0611
+  Epoch  12 | Batch   40/100 | Loss: 0.1525 | L1: 0.1058 | SSIM: 0.2739 | Color: 0.0586
+  Epoch  12 | Batch   60/100 | Loss: 0.1917 | L1: 0.1407 | SSIM: 0.3027 | Color: 0.0922
+  Epoch  12 | Batch   80/100 | Loss: 0.1598 | L1: 0.1174 | SSIM: 0.2539 | Color: 0.0725
+  Epoch  12 | Batch  100/100 | Loss: 0.1232 | L1: 0.0822 | SSIM: 0.2317 | Color: 0.0651
+Epoch  12/200 | Loss: 0.1596 | L1: 0.1118 | LR: 5.00e-05 | Time: 234.7s
+  Epoch  13 | Batch   20/100 | Loss: 0.1624 | L1: 0.1227 | SSIM: 0.2290 | Color: 0.0718
+  Epoch  13 | Batch   40/100 | Loss: 0.1267 | L1: 0.0950 | SSIM: 0.1818 | Color: 0.0765
+  Epoch  13 | Batch   60/100 | Loss: 0.1844 | L1: 0.1375 | SSIM: 0.2624 | Color: 0.0846
+  Epoch  13 | Batch   80/100 | Loss: 0.1287 | L1: 0.0912 | SSIM: 0.2056 | Color: 0.0808
+  Epoch  13 | Batch  100/100 | Loss: 0.1200 | L1: 0.0888 | SSIM: 0.1754 | Color: 0.0554
+Epoch  13/200 | Loss: 0.1488 | L1: 0.1051 | LR: 5.00e-05 | Time: 235.9s
+  Epoch  14 | Batch   20/100 | Loss: 0.2115 | L1: 0.1593 | SSIM: 0.3043 | Color: 0.1096
+  Epoch  14 | Batch   40/100 | Loss: 0.1226 | L1: 0.0854 | SSIM: 0.2011 | Color: 0.0737
+  Epoch  14 | Batch   60/100 | Loss: 0.1359 | L1: 0.0963 | SSIM: 0.2322 | Color: 0.0675
+  Epoch  14 | Batch   80/100 | Loss: 0.1495 | L1: 0.1048 | SSIM: 0.2567 | Color: 0.0719
+  Epoch  14 | Batch  100/100 | Loss: 0.1450 | L1: 0.1090 | SSIM: 0.1973 | Color: 0.0568
+Epoch  14/200 | Loss: 0.1472 | L1: 0.1050 | LR: 4.99e-05 | Time: 234.7s
+  Epoch  15 | Batch   20/100 | Loss: 0.1515 | L1: 0.1129 | SSIM: 0.2317 | Color: 0.0707
+  Epoch  15 | Batch   40/100 | Loss: 0.1457 | L1: 0.1041 | SSIM: 0.2288 | Color: 0.0626
+  Epoch  15 | Batch   60/100 | Loss: 0.1399 | L1: 0.1084 | SSIM: 0.1800 | Color: 0.0586
+  Epoch  15 | Batch   80/100 | Loss: 0.1189 | L1: 0.0827 | SSIM: 0.1969 | Color: 0.0538
+  Epoch  15 | Batch  100/100 | Loss: 0.1313 | L1: 0.0888 | SSIM: 0.2196 | Color: 0.0719
+Epoch  15/200 | Loss: 0.1432 | L1: 0.1030 | LR: 4.99e-05 | Time: 234.2s
+  Val | Loss: 0.1587 | PSNR: 17.46 dB | SSIM: 0.6708
+  [BEST] New best model at epoch 15 (PSNR: 17.46 dB, SSIM: 0.6708)
+  Epoch  16 | Batch   20/100 | Loss: 0.1086 | L1: 0.0763 | SSIM: 0.1798 | Color: 0.0640
+  Epoch  16 | Batch   40/100 | Loss: 0.1295 | L1: 0.1002 | SSIM: 0.1566 | Color: 0.0630
+  Epoch  16 | Batch   60/100 | Loss: 0.1490 | L1: 0.1114 | SSIM: 0.2104 | Color: 0.0642
+  Epoch  16 | Batch   80/100 | Loss: 0.1384 | L1: 0.0983 | SSIM: 0.2343 | Color: 0.0741
+  Epoch  16 | Batch  100/100 | Loss: 0.1189 | L1: 0.0795 | SSIM: 0.2178 | Color: 0.0705
+Epoch  16/200 | Loss: 0.1419 | L1: 0.1025 | LR: 4.99e-05 | Time: 234.4s
+  Epoch  17 | Batch   20/100 | Loss: 0.1307 | L1: 0.0914 | SSIM: 0.2249 | Color: 0.0518
+  Epoch  17 | Batch   40/100 | Loss: 0.1366 | L1: 0.1017 | SSIM: 0.1764 | Color: 0.0607
+  Epoch  17 | Batch   60/100 | Loss: 0.1325 | L1: 0.0957 | SSIM: 0.1991 | Color: 0.0809
+  Epoch  17 | Batch   80/100 | Loss: 0.1256 | L1: 0.0887 | SSIM: 0.2049 | Color: 0.0749
+  Epoch  17 | Batch  100/100 | Loss: 0.1654 | L1: 0.1229 | SSIM: 0.2370 | Color: 0.0958
+Epoch  17/200 | Loss: 0.1371 | L1: 0.0993 | LR: 4.98e-05 | Time: 234.0s
+  Epoch  18 | Batch   20/100 | Loss: 0.1609 | L1: 0.1211 | SSIM: 0.2107 | Color: 0.0949
+  Epoch  18 | Batch   40/100 | Loss: 0.1269 | L1: 0.0944 | SSIM: 0.1960 | Color: 0.0726
+  Epoch  18 | Batch   60/100 | Loss: 0.1377 | L1: 0.1038 | SSIM: 0.1802 | Color: 0.0807
+  Epoch  18 | Batch   80/100 | Loss: 0.1587 | L1: 0.1218 | SSIM: 0.2040 | Color: 0.0742
+  Epoch  18 | Batch  100/100 | Loss: 0.1120 | L1: 0.0841 | SSIM: 0.1315 | Color: 0.0763
+Epoch  18/200 | Loss: 0.1339 | L1: 0.0985 | LR: 4.98e-05 | Time: 234.8s
+  Epoch  19 | Batch   20/100 | Loss: 0.1161 | L1: 0.0858 | SSIM: 0.1551 | Color: 0.0702
+  Epoch  19 | Batch   40/100 | Loss: 0.1220 | L1: 0.0948 | SSIM: 0.1456 | Color: 0.0653
+  Epoch  19 | Batch   60/100 | Loss: 0.1450 | L1: 0.1164 | SSIM: 0.1545 | Color: 0.0649
+  Epoch  19 | Batch   80/100 | Loss: 0.1443 | L1: 0.1119 | SSIM: 0.1734 | Color: 0.0891
+  Epoch  19 | Batch  100/100 | Loss: 0.1363 | L1: 0.1004 | SSIM: 0.1938 | Color: 0.0812
+Epoch  19/200 | Loss: 0.1306 | L1: 0.0966 | LR: 4.97e-05 | Time: 234.4s
+  Epoch  20 | Batch   20/100 | Loss: 0.1036 | L1: 0.0718 | SSIM: 0.1747 | Color: 0.0512
+  Epoch  20 | Batch   40/100 | Loss: 0.1016 | L1: 0.0724 | SSIM: 0.1286 | Color: 0.0698
+  Epoch  20 | Batch   60/100 | Loss: 0.1370 | L1: 0.1013 | SSIM: 0.1737 | Color: 0.0708
+  Epoch  20 | Batch   80/100 | Loss: 0.1277 | L1: 0.0886 | SSIM: 0.1946 | Color: 0.0808
+  Epoch  20 | Batch  100/100 | Loss: 0.1253 | L1: 0.0945 | SSIM: 0.1557 | Color: 0.0794
+Epoch  20/200 | Loss: 0.1281 | L1: 0.0950 | LR: 4.97e-05 | Time: 234.9s
+  Val | Loss: 0.1437 | PSNR: 17.99 dB | SSIM: 0.7165
+  [BEST] New best model at epoch 20 (PSNR: 17.99 dB, SSIM: 0.7165)
+  Epoch  21 | Batch   20/100 | Loss: 0.1343 | L1: 0.0964 | SSIM: 0.2064 | Color: 0.0595
+  Epoch  21 | Batch   40/100 | Loss: 0.1012 | L1: 0.0774 | SSIM: 0.1436 | Color: 0.0530
+  Epoch  21 | Batch   60/100 | Loss: 0.1331 | L1: 0.0967 | SSIM: 0.2149 | Color: 0.0726
+  Epoch  21 | Batch   80/100 | Loss: 0.1337 | L1: 0.1022 | SSIM: 0.1597 | Color: 0.0736
+  Epoch  21 | Batch  100/100 | Loss: 0.1282 | L1: 0.0989 | SSIM: 0.1748 | Color: 0.0558
+Epoch  21/200 | Loss: 0.1276 | L1: 0.0951 | LR: 4.96e-05 | Time: 235.4s
+  Epoch  22 | Batch   20/100 | Loss: 0.1550 | L1: 0.1125 | SSIM: 0.2589 | Color: 0.0713
+  Epoch  22 | Batch   40/100 | Loss: 0.1387 | L1: 0.1110 | SSIM: 0.1634 | Color: 0.0602
+  Epoch  22 | Batch   60/100 | Loss: 0.1125 | L1: 0.0866 | SSIM: 0.1412 | Color: 0.0579
+  Epoch  22 | Batch   80/100 | Loss: 0.1219 | L1: 0.0889 | SSIM: 0.1711 | Color: 0.0542
+  Epoch  22 | Batch  100/100 | Loss: 0.1055 | L1: 0.0761 | SSIM: 0.1510 | Color: 0.0713
+Epoch  22/200 | Loss: 0.1285 | L1: 0.0959 | LR: 4.95e-05 | Time: 234.3s
+  Epoch  23 | Batch   20/100 | Loss: 0.1414 | L1: 0.0999 | SSIM: 0.2359 | Color: 0.0726
+  Epoch  23 | Batch   40/100 | Loss: 0.1615 | L1: 0.1207 | SSIM: 0.2318 | Color: 0.0725
+  Epoch  23 | Batch   60/100 | Loss: 0.1185 | L1: 0.0856 | SSIM: 0.1777 | Color: 0.0544
+  Epoch  23 | Batch   80/100 | Loss: 0.1550 | L1: 0.1159 | SSIM: 0.2477 | Color: 0.0582
+  Epoch  23 | Batch  100/100 | Loss: 0.1096 | L1: 0.0801 | SSIM: 0.1546 | Color: 0.0605
+Epoch  23/200 | Loss: 0.1267 | L1: 0.0949 | LR: 4.94e-05 | Time: 234.2s
+  Epoch  24 | Batch   20/100 | Loss: 0.1347 | L1: 0.1010 | SSIM: 0.1979 | Color: 0.0810
+  Epoch  24 | Batch   40/100 | Loss: 0.1386 | L1: 0.1089 | SSIM: 0.1633 | Color: 0.0675
+  Epoch  24 | Batch   60/100 | Loss: 0.1765 | L1: 0.1485 | SSIM: 0.1757 | Color: 0.0385
+  Epoch  24 | Batch   80/100 | Loss: 0.1278 | L1: 0.0947 | SSIM: 0.1736 | Color: 0.0665
+  Epoch  24 | Batch  100/100 | Loss: 0.0988 | L1: 0.0723 | SSIM: 0.1459 | Color: 0.0553
+Epoch  24/200 | Loss: 0.1213 | L1: 0.0906 | LR: 4.93e-05 | Time: 234.8s
+  Epoch  25 | Batch   20/100 | Loss: 0.1265 | L1: 0.0949 | SSIM: 0.1642 | Color: 0.0588
+  Epoch  25 | Batch   40/100 | Loss: 0.1245 | L1: 0.0958 | SSIM: 0.1452 | Color: 0.0742
+  Epoch  25 | Batch   60/100 | Loss: 0.1509 | L1: 0.1073 | SSIM: 0.2605 | Color: 0.0873
+  Epoch  25 | Batch   80/100 | Loss: 0.1092 | L1: 0.0801 | SSIM: 0.1541 | Color: 0.0758
+  Epoch  25 | Batch  100/100 | Loss: 0.1087 | L1: 0.0814 | SSIM: 0.1263 | Color: 0.0614
+Epoch  25/200 | Loss: 0.1251 | L1: 0.0941 | LR: 4.92e-05 | Time: 234.2s
+  Val | Loss: 0.1355 | PSNR: 18.32 dB | SSIM: 0.7413
+  [BEST] New best model at epoch 25 (PSNR: 18.32 dB, SSIM: 0.7413)
+  Epoch  26 | Batch   20/100 | Loss: 0.1176 | L1: 0.0865 | SSIM: 0.1626 | Color: 0.0546
+  Epoch  26 | Batch   40/100 | Loss: 0.1268 | L1: 0.0915 | SSIM: 0.2022 | Color: 0.0664
+  Epoch  26 | Batch   60/100 | Loss: 0.1272 | L1: 0.0906 | SSIM: 0.1879 | Color: 0.0660
+  Epoch  26 | Batch   80/100 | Loss: 0.1197 | L1: 0.0833 | SSIM: 0.1999 | Color: 0.0992
+  Epoch  26 | Batch  100/100 | Loss: 0.1122 | L1: 0.0835 | SSIM: 0.1583 | Color: 0.0589
+Epoch  26/200 | Loss: 0.1209 | L1: 0.0911 | LR: 4.91e-05 | Time: 234.3s
+  Epoch  27 | Batch   20/100 | Loss: 0.0991 | L1: 0.0703 | SSIM: 0.1622 | Color: 0.0520
+  Epoch  27 | Batch   40/100 | Loss: 0.1095 | L1: 0.0873 | SSIM: 0.1205 | Color: 0.0488
+  Epoch  27 | Batch   60/100 | Loss: 0.1175 | L1: 0.0881 | SSIM: 0.1444 | Color: 0.0700
+  Epoch  27 | Batch   80/100 | Loss: 0.0904 | L1: 0.0689 | SSIM: 0.1028 | Color: 0.0593
+  Epoch  27 | Batch  100/100 | Loss: 0.0951 | L1: 0.0710 | SSIM: 0.1437 | Color: 0.0518
+Epoch  27/200 | Loss: 0.1202 | L1: 0.0904 | LR: 4.90e-05 | Time: 235.4s
+  Epoch  28 | Batch   20/100 | Loss: 0.1065 | L1: 0.0811 | SSIM: 0.1320 | Color: 0.0643
+  Epoch  28 | Batch   40/100 | Loss: 0.0967 | L1: 0.0711 | SSIM: 0.1359 | Color: 0.0523
+  Epoch  28 | Batch   60/100 | Loss: 0.1078 | L1: 0.0823 | SSIM: 0.1411 | Color: 0.0571
+  Epoch  28 | Batch   80/100 | Loss: 0.1209 | L1: 0.0866 | SSIM: 0.1816 | Color: 0.0670
+  Epoch  28 | Batch  100/100 | Loss: 0.1392 | L1: 0.1113 | SSIM: 0.1589 | Color: 0.0734
+Epoch  28/200 | Loss: 0.1203 | L1: 0.0911 | LR: 4.89e-05 | Time: 234.7s
+  Epoch  29 | Batch   20/100 | Loss: 0.1279 | L1: 0.1015 | SSIM: 0.1451 | Color: 0.0589
+  Epoch  29 | Batch   40/100 | Loss: 0.0733 | L1: 0.0511 | SSIM: 0.1102 | Color: 0.0438
+  Epoch  29 | Batch   60/100 | Loss: 0.1014 | L1: 0.0690 | SSIM: 0.1649 | Color: 0.0571
+  Epoch  29 | Batch   80/100 | Loss: 0.1043 | L1: 0.0753 | SSIM: 0.1657 | Color: 0.0630
+  Epoch  29 | Batch  100/100 | Loss: 0.1142 | L1: 0.0829 | SSIM: 0.1684 | Color: 0.0631
+Epoch  29/200 | Loss: 0.1173 | L1: 0.0887 | LR: 4.88e-05 | Time: 234.5s
+  Epoch  30 | Batch   20/100 | Loss: 0.1325 | L1: 0.0981 | SSIM: 0.1894 | Color: 0.0494
+  Epoch  30 | Batch   40/100 | Loss: 0.1190 | L1: 0.0933 | SSIM: 0.1253 | Color: 0.0648
+  Epoch  30 | Batch   60/100 | Loss: 0.1081 | L1: 0.0855 | SSIM: 0.1164 | Color: 0.0545
+  Epoch  30 | Batch   80/100 | Loss: 0.1349 | L1: 0.1077 | SSIM: 0.1302 | Color: 0.0683
+  Epoch  30 | Batch  100/100 | Loss: 0.1529 | L1: 0.1230 | SSIM: 0.1849 | Color: 0.0532
+Epoch  30/200 | Loss: 0.1179 | L1: 0.0896 | LR: 4.86e-05 | Time: 234.6s
+  Val | Loss: 0.1254 | PSNR: 18.87 dB | SSIM: 0.7655
+  [BEST] New best model at epoch 30 (PSNR: 18.87 dB, SSIM: 0.7655)
+  Epoch  31 | Batch   20/100 | Loss: 0.1470 | L1: 0.1157 | SSIM: 0.1753 | Color: 0.0730
+  Epoch  31 | Batch   40/100 | Loss: 0.1402 | L1: 0.1099 | SSIM: 0.1784 | Color: 0.0607
+  Epoch  31 | Batch   60/100 | Loss: 0.1236 | L1: 0.0895 | SSIM: 0.2049 | Color: 0.0710
+  Epoch  31 | Batch   80/100 | Loss: 0.1348 | L1: 0.0944 | SSIM: 0.2200 | Color: 0.0832
+  Epoch  31 | Batch  100/100 | Loss: 0.0995 | L1: 0.0754 | SSIM: 0.1193 | Color: 0.0465
+Epoch  31/200 | Loss: 0.1185 | L1: 0.0899 | LR: 4.85e-05 | Time: 234.7s
+  Epoch  32 | Batch   20/100 | Loss: 0.0987 | L1: 0.0701 | SSIM: 0.1553 | Color: 0.0547
+  Epoch  32 | Batch   40/100 | Loss: 0.1065 | L1: 0.0770 | SSIM: 0.1733 | Color: 0.0487
+  Epoch  32 | Batch   60/100 | Loss: 0.1099 | L1: 0.0847 | SSIM: 0.1410 | Color: 0.0625
+  Epoch  32 | Batch   80/100 | Loss: 0.1070 | L1: 0.0883 | SSIM: 0.0951 | Color: 0.0384
+  Epoch  32 | Batch  100/100 | Loss: 0.1149 | L1: 0.0847 | SSIM: 0.1775 | Color: 0.0562
+Epoch  32/200 | Loss: 0.1171 | L1: 0.0891 | LR: 4.84e-05 | Time: 235.1s
+  Epoch  33 | Batch   20/100 | Loss: 0.1220 | L1: 0.0970 | SSIM: 0.1424 | Color: 0.0473
+  Epoch  33 | Batch   40/100 | Loss: 0.1192 | L1: 0.0841 | SSIM: 0.1835 | Color: 0.0571
+  Epoch  33 | Batch   60/100 | Loss: 0.1163 | L1: 0.0879 | SSIM: 0.1479 | Color: 0.0621
+  Epoch  33 | Batch   80/100 | Loss: 0.0930 | L1: 0.0707 | SSIM: 0.1046 | Color: 0.0524
+  Epoch  33 | Batch  100/100 | Loss: 0.1125 | L1: 0.0865 | SSIM: 0.1292 | Color: 0.0750
+Epoch  33/200 | Loss: 0.1158 | L1: 0.0881 | LR: 4.82e-05 | Time: 234.5s
+  Epoch  34 | Batch   20/100 | Loss: 0.1321 | L1: 0.1052 | SSIM: 0.1522 | Color: 0.0703
+  Epoch  34 | Batch   40/100 | Loss: 0.1183 | L1: 0.0853 | SSIM: 0.1803 | Color: 0.0599
+  Epoch  34 | Batch   60/100 | Loss: 0.0974 | L1: 0.0717 | SSIM: 0.1390 | Color: 0.0466
+  Epoch  34 | Batch   80/100 | Loss: 0.1113 | L1: 0.0803 | SSIM: 0.1877 | Color: 0.0598
+  Epoch  34 | Batch  100/100 | Loss: 0.1448 | L1: 0.1171 | SSIM: 0.1620 | Color: 0.0625
+Epoch  34/200 | Loss: 0.1138 | L1: 0.0867 | LR: 4.81e-05 | Time: 234.4s
+  Epoch  35 | Batch   20/100 | Loss: 0.1143 | L1: 0.0894 | SSIM: 0.1291 | Color: 0.0635
+  Epoch  35 | Batch   40/100 | Loss: 0.1221 | L1: 0.1009 | SSIM: 0.1025 | Color: 0.0599
+  Epoch  35 | Batch   60/100 | Loss: 0.1431 | L1: 0.1066 | SSIM: 0.1982 | Color: 0.0839
+  Epoch  35 | Batch   80/100 | Loss: 0.0922 | L1: 0.0671 | SSIM: 0.1396 | Color: 0.0589
+  Epoch  35 | Batch  100/100 | Loss: 0.1072 | L1: 0.0785 | SSIM: 0.1555 | Color: 0.0723
+Epoch  35/200 | Loss: 0.1146 | L1: 0.0877 | LR: 4.79e-05 | Time: 242.0s
+  Val | Loss: 0.1248 | PSNR: 18.85 dB | SSIM: 0.7707
+  Epoch  36 | Batch   20/100 | Loss: 0.0823 | L1: 0.0620 | SSIM: 0.0968 | Color: 0.0539
+  Epoch  36 | Batch   40/100 | Loss: 0.1053 | L1: 0.0859 | SSIM: 0.0891 | Color: 0.0449
+  Epoch  36 | Batch   60/100 | Loss: 0.1176 | L1: 0.0844 | SSIM: 0.1768 | Color: 0.0675
+  Epoch  36 | Batch   80/100 | Loss: 0.1145 | L1: 0.0894 | SSIM: 0.1241 | Color: 0.0640
+  Epoch  36 | Batch  100/100 | Loss: 0.1183 | L1: 0.0911 | SSIM: 0.1362 | Color: 0.0590
+Epoch  36/200 | Loss: 0.1145 | L1: 0.0875 | LR: 4.77e-05 | Time: 234.4s
+  Epoch  37 | Batch   20/100 | Loss: 0.1102 | L1: 0.0831 | SSIM: 0.1415 | Color: 0.0558
+  Epoch  37 | Batch   40/100 | Loss: 0.1150 | L1: 0.0883 | SSIM: 0.1482 | Color: 0.0594
+  Epoch  37 | Batch   60/100 | Loss: 0.1033 | L1: 0.0770 | SSIM: 0.1443 | Color: 0.0641
+  Epoch  37 | Batch   80/100 | Loss: 0.1001 | L1: 0.0780 | SSIM: 0.1097 | Color: 0.0630
+  Epoch  37 | Batch  100/100 | Loss: 0.1019 | L1: 0.0840 | SSIM: 0.0875 | Color: 0.0503
+Epoch  37/200 | Loss: 0.1127 | L1: 0.0862 | LR: 4.76e-05 | Time: 234.5s
+  Epoch  38 | Batch   20/100 | Loss: 0.1127 | L1: 0.0841 | SSIM: 0.1650 | Color: 0.0580
+  Epoch  38 | Batch   40/100 | Loss: 0.1234 | L1: 0.0951 | SSIM: 0.1714 | Color: 0.0489
+  Epoch  38 | Batch   60/100 | Loss: 0.1328 | L1: 0.1050 | SSIM: 0.1553 | Color: 0.0727
+  Epoch  38 | Batch   80/100 | Loss: 0.1495 | L1: 0.1226 | SSIM: 0.1564 | Color: 0.0676
+  Epoch  38 | Batch  100/100 | Loss: 0.1203 | L1: 0.0929 | SSIM: 0.1544 | Color: 0.0556
+Epoch  38/200 | Loss: 0.1150 | L1: 0.0883 | LR: 4.74e-05 | Time: 234.4s
+  Epoch  39 | Batch   20/100 | Loss: 0.1094 | L1: 0.0823 | SSIM: 0.1458 | Color: 0.0563
+  Epoch  39 | Batch   40/100 | Loss: 0.1309 | L1: 0.1011 | SSIM: 0.1662 | Color: 0.0696
+  Epoch  39 | Batch   60/100 | Loss: 0.1312 | L1: 0.0988 | SSIM: 0.1705 | Color: 0.0696
+  Epoch  39 | Batch   80/100 | Loss: 0.1068 | L1: 0.0817 | SSIM: 0.1286 | Color: 0.0689
+  Epoch  39 | Batch  100/100 | Loss: 0.0945 | L1: 0.0722 | SSIM: 0.0936 | Color: 0.0637
+Epoch  39/200 | Loss: 0.1148 | L1: 0.0882 | LR: 4.72e-05 | Time: 236.3s
+  Epoch  40 | Batch   20/100 | Loss: 0.0998 | L1: 0.0784 | SSIM: 0.0982 | Color: 0.0608
+  Epoch  40 | Batch   40/100 | Loss: 0.1101 | L1: 0.0874 | SSIM: 0.1104 | Color: 0.0646
+  Epoch  40 | Batch   60/100 | Loss: 0.0989 | L1: 0.0739 | SSIM: 0.1314 | Color: 0.0595
+  Epoch  40 | Batch   80/100 | Loss: 0.1390 | L1: 0.1054 | SSIM: 0.1871 | Color: 0.0811
+  Epoch  40 | Batch  100/100 | Loss: 0.1207 | L1: 0.0927 | SSIM: 0.1719 | Color: 0.0487
+Epoch  40/200 | Loss: 0.1116 | L1: 0.0857 | LR: 4.70e-05 | Time: 234.6s
+  Val | Loss: 0.1220 | PSNR: 19.11 dB | SSIM: 0.7782
+  [BEST] New best model at epoch 40 (PSNR: 19.11 dB, SSIM: 0.7782)
+  Epoch  41 | Batch   20/100 | Loss: 0.1261 | L1: 0.0978 | SSIM: 0.1554 | Color: 0.0746
+  Epoch  41 | Batch   40/100 | Loss: 0.0969 | L1: 0.0729 | SSIM: 0.1210 | Color: 0.0565
+  Epoch  41 | Batch   60/100 | Loss: 0.1151 | L1: 0.0860 | SSIM: 0.1625 | Color: 0.0612
+  Epoch  41 | Batch   80/100 | Loss: 0.1115 | L1: 0.0829 | SSIM: 0.1495 | Color: 0.0637
+  Epoch  41 | Batch  100/100 | Loss: 0.1346 | L1: 0.1021 | SSIM: 0.1886 | Color: 0.0621
+Epoch  41/200 | Loss: 0.1123 | L1: 0.0862 | LR: 4.68e-05 | Time: 234.2s
+  Epoch  42 | Batch   20/100 | Loss: 0.0866 | L1: 0.0652 | SSIM: 0.0968 | Color: 0.0606
+  Epoch  42 | Batch   40/100 | Loss: 0.1200 | L1: 0.0908 | SSIM: 0.1501 | Color: 0.0641
+  Epoch  42 | Batch   60/100 | Loss: 0.1068 | L1: 0.0797 | SSIM: 0.1421 | Color: 0.0644
+  Epoch  42 | Batch   80/100 | Loss: 0.1057 | L1: 0.0848 | SSIM: 0.1117 | Color: 0.0569
+  Epoch  42 | Batch  100/100 | Loss: 0.1256 | L1: 0.0968 | SSIM: 0.1642 | Color: 0.0681
+Epoch  42/200 | Loss: 0.1124 | L1: 0.0866 | LR: 4.66e-05 | Time: 233.8s
+  Epoch  43 | Batch   20/100 | Loss: 0.1166 | L1: 0.0939 | SSIM: 0.1124 | Color: 0.0582
+  Epoch  43 | Batch   40/100 | Loss: 0.1402 | L1: 0.1033 | SSIM: 0.2335 | Color: 0.0674
+  Epoch  43 | Batch   60/100 | Loss: 0.1192 | L1: 0.0976 | SSIM: 0.1046 | Color: 0.0548
+  Epoch  43 | Batch   80/100 | Loss: 0.1092 | L1: 0.0835 | SSIM: 0.1235 | Color: 0.0718
+  Epoch  43 | Batch  100/100 | Loss: 0.0890 | L1: 0.0686 | SSIM: 0.0932 | Color: 0.0519
+Epoch  43/200 | Loss: 0.1114 | L1: 0.0859 | LR: 4.64e-05 | Time: 234.1s
+  Epoch  44 | Batch   20/100 | Loss: 0.1234 | L1: 0.0977 | SSIM: 0.1417 | Color: 0.0658
+  Epoch  44 | Batch   40/100 | Loss: 0.1347 | L1: 0.1021 | SSIM: 0.1951 | Color: 0.0670
+  Epoch  44 | Batch   60/100 | Loss: 0.1065 | L1: 0.0809 | SSIM: 0.1224 | Color: 0.0664
+  Epoch  44 | Batch   80/100 | Loss: 0.1538 | L1: 0.1130 | SSIM: 0.1972 | Color: 0.1128
+  Epoch  44 | Batch  100/100 | Loss: 0.0997 | L1: 0.0770 | SSIM: 0.1198 | Color: 0.0451
+Epoch  44/200 | Loss: 0.1115 | L1: 0.0859 | LR: 4.62e-05 | Time: 234.6s
+  Epoch  45 | Batch   20/100 | Loss: 0.0840 | L1: 0.0665 | SSIM: 0.0708 | Color: 0.0720
+  Epoch  45 | Batch   40/100 | Loss: 0.0986 | L1: 0.0795 | SSIM: 0.0968 | Color: 0.0505
+  Epoch  45 | Batch   60/100 | Loss: 0.0849 | L1: 0.0691 | SSIM: 0.0816 | Color: 0.0432
+  Epoch  45 | Batch   80/100 | Loss: 0.0913 | L1: 0.0681 | SSIM: 0.1143 | Color: 0.0529
+  Epoch  45 | Batch  100/100 | Loss: 0.0947 | L1: 0.0709 | SSIM: 0.1177 | Color: 0.0681
+Epoch  45/200 | Loss: 0.1091 | L1: 0.0841 | LR: 4.59e-05 | Time: 233.4s
+  Val | Loss: 0.1208 | PSNR: 19.07 dB | SSIM: 0.7881
+  Epoch  46 | Batch   20/100 | Loss: 0.1137 | L1: 0.0885 | SSIM: 0.1263 | Color: 0.0568
+  Epoch  46 | Batch   40/100 | Loss: 0.0972 | L1: 0.0765 | SSIM: 0.1101 | Color: 0.0525
+  Epoch  46 | Batch   60/100 | Loss: 0.1240 | L1: 0.0938 | SSIM: 0.1582 | Color: 0.0570
+  Epoch  46 | Batch   80/100 | Loss: 0.1318 | L1: 0.1026 | SSIM: 0.1586 | Color: 0.0658
+  Epoch  46 | Batch  100/100 | Loss: 0.0889 | L1: 0.0669 | SSIM: 0.1332 | Color: 0.0411
+Epoch  46/200 | Loss: 0.1103 | L1: 0.0850 | LR: 4.57e-05 | Time: 233.2s
+  Epoch  47 | Batch   20/100 | Loss: 0.1037 | L1: 0.0818 | SSIM: 0.1071 | Color: 0.0876
+  Epoch  47 | Batch   40/100 | Loss: 0.0898 | L1: 0.0671 | SSIM: 0.1153 | Color: 0.0425
+  Epoch  47 | Batch   60/100 | Loss: 0.1148 | L1: 0.0862 | SSIM: 0.1621 | Color: 0.0525
+  Epoch  47 | Batch   80/100 | Loss: 0.1369 | L1: 0.1043 | SSIM: 0.1983 | Color: 0.0599
+  Epoch  47 | Batch  100/100 | Loss: 0.1297 | L1: 0.0974 | SSIM: 0.1747 | Color: 0.0929
+Epoch  47/200 | Loss: 0.1093 | L1: 0.0842 | LR: 4.55e-05 | Time: 237.2s
+  Epoch  48 | Batch   20/100 | Loss: 0.1113 | L1: 0.0876 | SSIM: 0.1274 | Color: 0.0580
+  Epoch  48 | Batch   40/100 | Loss: 0.0843 | L1: 0.0643 | SSIM: 0.0886 | Color: 0.0515
+  Epoch  48 | Batch   60/100 | Loss: 0.1456 | L1: 0.1162 | SSIM: 0.1724 | Color: 0.0817
+  Epoch  48 | Batch   80/100 | Loss: 0.0845 | L1: 0.0673 | SSIM: 0.0874 | Color: 0.0406
+  Epoch  48 | Batch  100/100 | Loss: 0.0932 | L1: 0.0745 | SSIM: 0.0867 | Color: 0.0630
+Epoch  48/200 | Loss: 0.1076 | L1: 0.0829 | LR: 4.52e-05 | Time: 234.8s
+  Epoch  49 | Batch   20/100 | Loss: 0.1109 | L1: 0.0829 | SSIM: 0.1660 | Color: 0.0616
+  Epoch  49 | Batch   40/100 | Loss: 0.1026 | L1: 0.0804 | SSIM: 0.1173 | Color: 0.0538
+  Epoch  49 | Batch   60/100 | Loss: 0.1318 | L1: 0.0924 | SSIM: 0.2078 | Color: 0.0835
+  Epoch  49 | Batch   80/100 | Loss: 0.1302 | L1: 0.1057 | SSIM: 0.1250 | Color: 0.0709
+  Epoch  49 | Batch  100/100 | Loss: 0.0993 | L1: 0.0768 | SSIM: 0.1190 | Color: 0.0492
+Epoch  49/200 | Loss: 0.1110 | L1: 0.0858 | LR: 4.50e-05 | Time: 234.2s
+  Epoch  50 | Batch   20/100 | Loss: 0.1069 | L1: 0.0846 | SSIM: 0.1198 | Color: 0.0591
+  Epoch  50 | Batch   40/100 | Loss: 0.1333 | L1: 0.1039 | SSIM: 0.1585 | Color: 0.0689
+  Epoch  50 | Batch   60/100 | Loss: 0.1272 | L1: 0.0990 | SSIM: 0.1534 | Color: 0.0502
+  Epoch  50 | Batch   80/100 | Loss: 0.0811 | L1: 0.0612 | SSIM: 0.0906 | Color: 0.0483
+  Epoch  50 | Batch  100/100 | Loss: 0.1068 | L1: 0.0805 | SSIM: 0.1417 | Color: 0.0572
+Epoch  50/200 | Loss: 0.1096 | L1: 0.0846 | LR: 4.47e-05 | Time: 234.0s
+  Val | Loss: 0.1123 | PSNR: 19.72 dB | SSIM: 0.8030
+  [BEST] New best model at epoch 50 (PSNR: 19.72 dB, SSIM: 0.8030)
+  Epoch  51 | Batch   20/100 | Loss: 0.0760 | L1: 0.0570 | SSIM: 0.0880 | Color: 0.0521
+  Epoch  51 | Batch   40/100 | Loss: 0.1389 | L1: 0.1052 | SSIM: 0.1860 | Color: 0.0659
+  Epoch  51 | Batch   60/100 | Loss: 0.1352 | L1: 0.1053 | SSIM: 0.1793 | Color: 0.0592
+  Epoch  51 | Batch   80/100 | Loss: 0.1156 | L1: 0.0887 | SSIM: 0.1356 | Color: 0.0700
+  Epoch  51 | Batch  100/100 | Loss: 0.1080 | L1: 0.0814 | SSIM: 0.1349 | Color: 0.0571
+Epoch  51/200 | Loss: 0.1083 | L1: 0.0838 | LR: 4.45e-05 | Time: 234.5s
+  Epoch  52 | Batch   20/100 | Loss: 0.0920 | L1: 0.0702 | SSIM: 0.0998 | Color: 0.0505
+  Epoch  52 | Batch   40/100 | Loss: 0.1228 | L1: 0.0943 | SSIM: 0.1550 | Color: 0.0566
+  Epoch  52 | Batch   60/100 | Loss: 0.0905 | L1: 0.0684 | SSIM: 0.1004 | Color: 0.0668
+  Epoch  52 | Batch   80/100 | Loss: 0.1346 | L1: 0.1041 | SSIM: 0.1677 | Color: 0.0837
+  Epoch  52 | Batch  100/100 | Loss: 0.1257 | L1: 0.1016 | SSIM: 0.1271 | Color: 0.0674
+Epoch  52/200 | Loss: 0.1067 | L1: 0.0823 | LR: 4.42e-05 | Time: 234.8s
+  Epoch  53 | Batch   20/100 | Loss: 0.0929 | L1: 0.0689 | SSIM: 0.1380 | Color: 0.0495
+  Epoch  53 | Batch   40/100 | Loss: 0.0936 | L1: 0.0716 | SSIM: 0.1180 | Color: 0.0460
+  Epoch  53 | Batch   60/100 | Loss: 0.1212 | L1: 0.0947 | SSIM: 0.1245 | Color: 0.0715
+  Epoch  53 | Batch   80/100 | Loss: 0.1118 | L1: 0.0901 | SSIM: 0.1183 | Color: 0.0458
+  Epoch  53 | Batch  100/100 | Loss: 0.1037 | L1: 0.0770 | SSIM: 0.1539 | Color: 0.0545
+Epoch  53/200 | Loss: 0.1071 | L1: 0.0826 | LR: 4.40e-05 | Time: 234.8s
+  Epoch  54 | Batch   20/100 | Loss: 0.1309 | L1: 0.1013 | SSIM: 0.1689 | Color: 0.0588
+  Epoch  54 | Batch   40/100 | Loss: 0.1034 | L1: 0.0850 | SSIM: 0.1040 | Color: 0.0444
+  Epoch  54 | Batch   60/100 | Loss: 0.0956 | L1: 0.0714 | SSIM: 0.1315 | Color: 0.0499
+  Epoch  54 | Batch   80/100 | Loss: 0.1162 | L1: 0.0894 | SSIM: 0.1484 | Color: 0.0692
+  Epoch  54 | Batch  100/100 | Loss: 0.1188 | L1: 0.0937 | SSIM: 0.1349 | Color: 0.0553
+Epoch  54/200 | Loss: 0.1075 | L1: 0.0830 | LR: 4.37e-05 | Time: 234.6s
+  Epoch  55 | Batch   20/100 | Loss: 0.1310 | L1: 0.1018 | SSIM: 0.1650 | Color: 0.0670
+  Epoch  55 | Batch   40/100 | Loss: 0.1055 | L1: 0.0819 | SSIM: 0.1139 | Color: 0.0727
+  Epoch  55 | Batch   60/100 | Loss: 0.1163 | L1: 0.0875 | SSIM: 0.1451 | Color: 0.0800
+  Epoch  55 | Batch   80/100 | Loss: 0.1001 | L1: 0.0778 | SSIM: 0.1228 | Color: 0.0626
+  Epoch  55 | Batch  100/100 | Loss: 0.1037 | L1: 0.0788 | SSIM: 0.1227 | Color: 0.0737
+Epoch  55/200 | Loss: 0.1063 | L1: 0.0823 | LR: 4.34e-05 | Time: 234.3s
+  Val | Loss: 0.1119 | PSNR: 19.73 dB | SSIM: 0.8076
+  [BEST] New best model at epoch 55 (PSNR: 19.73 dB, SSIM: 0.8076)
+  Epoch  56 | Batch   20/100 | Loss: 0.1039 | L1: 0.0851 | SSIM: 0.0836 | Color: 0.0644
+  Epoch  56 | Batch   40/100 | Loss: 0.1092 | L1: 0.0841 | SSIM: 0.1169 | Color: 0.0539
+  Epoch  56 | Batch   60/100 | Loss: 0.1067 | L1: 0.0815 | SSIM: 0.1340 | Color: 0.0580
+  Epoch  56 | Batch   80/100 | Loss: 0.0881 | L1: 0.0696 | SSIM: 0.0961 | Color: 0.0428
+  Epoch  56 | Batch  100/100 | Loss: 0.0918 | L1: 0.0688 | SSIM: 0.1053 | Color: 0.0550
+Epoch  56/200 | Loss: 0.1051 | L1: 0.0813 | LR: 4.31e-05 | Time: 235.0s
+  Epoch  57 | Batch   20/100 | Loss: 0.1022 | L1: 0.0795 | SSIM: 0.1263 | Color: 0.0506
+  Epoch  57 | Batch   40/100 | Loss: 0.0931 | L1: 0.0707 | SSIM: 0.1224 | Color: 0.0451
+  Epoch  57 | Batch   60/100 | Loss: 0.1007 | L1: 0.0762 | SSIM: 0.1476 | Color: 0.0445
+  Epoch  57 | Batch   80/100 | Loss: 0.0757 | L1: 0.0555 | SSIM: 0.1126 | Color: 0.0373
+  Epoch  57 | Batch  100/100 | Loss: 0.1111 | L1: 0.0863 | SSIM: 0.1307 | Color: 0.0768
+Epoch  57/200 | Loss: 0.1062 | L1: 0.0823 | LR: 4.28e-05 | Time: 234.8s
+  Epoch  58 | Batch   20/100 | Loss: 0.1061 | L1: 0.0861 | SSIM: 0.1065 | Color: 0.0490
+  Epoch  58 | Batch   40/100 | Loss: 0.0831 | L1: 0.0659 | SSIM: 0.0896 | Color: 0.0418
+  Epoch  58 | Batch   60/100 | Loss: 0.0714 | L1: 0.0561 | SSIM: 0.0709 | Color: 0.0424
+  Epoch  58 | Batch   80/100 | Loss: 0.1042 | L1: 0.0809 | SSIM: 0.1224 | Color: 0.0616
+  Epoch  58 | Batch  100/100 | Loss: 0.0816 | L1: 0.0630 | SSIM: 0.0796 | Color: 0.0612
+Epoch  58/200 | Loss: 0.1054 | L1: 0.0817 | LR: 4.25e-05 | Time: 234.8s
+  Epoch  59 | Batch   20/100 | Loss: 0.1038 | L1: 0.0772 | SSIM: 0.1224 | Color: 0.0787
+  Epoch  59 | Batch   40/100 | Loss: 0.0974 | L1: 0.0780 | SSIM: 0.0939 | Color: 0.0595
+  Epoch  59 | Batch   60/100 | Loss: 0.1072 | L1: 0.0805 | SSIM: 0.1214 | Color: 0.0751
+  Epoch  59 | Batch   80/100 | Loss: 0.1068 | L1: 0.0788 | SSIM: 0.1591 | Color: 0.0602
+  Epoch  59 | Batch  100/100 | Loss: 0.0891 | L1: 0.0667 | SSIM: 0.1327 | Color: 0.0446
+Epoch  59/200 | Loss: 0.1057 | L1: 0.0816 | LR: 4.22e-05 | Time: 241.9s
+  Epoch  60 | Batch   20/100 | Loss: 0.0928 | L1: 0.0723 | SSIM: 0.0997 | Color: 0.0523
+  Epoch  60 | Batch   40/100 | Loss: 0.0746 | L1: 0.0583 | SSIM: 0.0759 | Color: 0.0395
+  Epoch  60 | Batch   60/100 | Loss: 0.0978 | L1: 0.0759 | SSIM: 0.1095 | Color: 0.0662
+  Epoch  60 | Batch   80/100 | Loss: 0.0866 | L1: 0.0634 | SSIM: 0.1126 | Color: 0.0610
+  Epoch  60 | Batch  100/100 | Loss: 0.1052 | L1: 0.0829 | SSIM: 0.1004 | Color: 0.0745
+Epoch  60/200 | Loss: 0.1035 | L1: 0.0801 | LR: 4.19e-05 | Time: 248.5s
+  Val | Loss: 0.1092 | PSNR: 19.89 dB | SSIM: 0.8138
+  [BEST] New best model at epoch 60 (PSNR: 19.89 dB, SSIM: 0.8138)
+  Epoch  61 | Batch   20/100 | Loss: 0.0753 | L1: 0.0562 | SSIM: 0.0947 | Color: 0.0476
+  Epoch  61 | Batch   40/100 | Loss: 0.1113 | L1: 0.0855 | SSIM: 0.1376 | Color: 0.0649
+  Epoch  61 | Batch   60/100 | Loss: 0.1311 | L1: 0.1082 | SSIM: 0.1200 | Color: 0.0621
+  Epoch  61 | Batch   80/100 | Loss: 0.0844 | L1: 0.0620 | SSIM: 0.1190 | Color: 0.0534
+  Epoch  61 | Batch  100/100 | Loss: 0.0927 | L1: 0.0707 | SSIM: 0.1051 | Color: 0.0547
+Epoch  61/200 | Loss: 0.1036 | L1: 0.0802 | LR: 4.16e-05 | Time: 277.4s
+  Epoch  62 | Batch   20/100 | Loss: 0.1070 | L1: 0.0845 | SSIM: 0.1205 | Color: 0.0507
+  Epoch  62 | Batch   40/100 | Loss: 0.1163 | L1: 0.0900 | SSIM: 0.1294 | Color: 0.0758
+  Epoch  62 | Batch   60/100 | Loss: 0.0847 | L1: 0.0665 | SSIM: 0.0802 | Color: 0.0592
+  Epoch  62 | Batch   80/100 | Loss: 0.1037 | L1: 0.0803 | SSIM: 0.1230 | Color: 0.0611
+  Epoch  62 | Batch  100/100 | Loss: 0.0734 | L1: 0.0587 | SSIM: 0.0761 | Color: 0.0455
+Epoch  62/200 | Loss: 0.1033 | L1: 0.0803 | LR: 4.13e-05 | Time: 253.3s
+  Epoch  63 | Batch   20/100 | Loss: 0.1217 | L1: 0.0972 | SSIM: 0.1305 | Color: 0.0642
+  Epoch  63 | Batch   40/100 | Loss: 0.1195 | L1: 0.0968 | SSIM: 0.1109 | Color: 0.0634
+  Epoch  63 | Batch   60/100 | Loss: 0.0975 | L1: 0.0739 | SSIM: 0.1342 | Color: 0.0446
+  Epoch  63 | Batch   80/100 | Loss: 0.1174 | L1: 0.0893 | SSIM: 0.1562 | Color: 0.0513
+  Epoch  63 | Batch  100/100 | Loss: 0.0861 | L1: 0.0665 | SSIM: 0.0868 | Color: 0.0733
+Epoch  63/200 | Loss: 0.1037 | L1: 0.0802 | LR: 4.10e-05 | Time: 237.2s
+  Epoch  64 | Batch   20/100 | Loss: 0.1142 | L1: 0.0899 | SSIM: 0.1260 | Color: 0.0671
+  Epoch  64 | Batch   40/100 | Loss: 0.1291 | L1: 0.1026 | SSIM: 0.1216 | Color: 0.0913
+  Epoch  64 | Batch   60/100 | Loss: 0.1371 | L1: 0.1070 | SSIM: 0.1703 | Color: 0.0691
+  Epoch  64 | Batch   80/100 | Loss: 0.0762 | L1: 0.0584 | SSIM: 0.0787 | Color: 0.0430
+  Epoch  64 | Batch  100/100 | Loss: 0.0859 | L1: 0.0620 | SSIM: 0.1112 | Color: 0.0667
+Epoch  64/200 | Loss: 0.1036 | L1: 0.0806 | LR: 4.07e-05 | Time: 232.1s
+  Epoch  65 | Batch   20/100 | Loss: 0.0842 | L1: 0.0638 | SSIM: 0.0995 | Color: 0.0543
+  Epoch  65 | Batch   40/100 | Loss: 0.0995 | L1: 0.0789 | SSIM: 0.1103 | Color: 0.0545
+  Epoch  65 | Batch   60/100 | Loss: 0.0824 | L1: 0.0613 | SSIM: 0.1018 | Color: 0.0589
+  Epoch  65 | Batch   80/100 | Loss: 0.0913 | L1: 0.0656 | SSIM: 0.1144 | Color: 0.0625
+  Epoch  65 | Batch  100/100 | Loss: 0.1033 | L1: 0.0802 | SSIM: 0.1248 | Color: 0.0502
+Epoch  65/200 | Loss: 0.1016 | L1: 0.0786 | LR: 4.04e-05 | Time: 247.7s
+  Val | Loss: 0.1076 | PSNR: 20.07 dB | SSIM: 0.8151
+  [BEST] New best model at epoch 65 (PSNR: 20.07 dB, SSIM: 0.8151)
+  Epoch  66 | Batch   20/100 | Loss: 0.1226 | L1: 0.0990 | SSIM: 0.1336 | Color: 0.0496
+  Epoch  66 | Batch   40/100 | Loss: 0.0876 | L1: 0.0671 | SSIM: 0.1020 | Color: 0.0503
+  Epoch  66 | Batch   60/100 | Loss: 0.0835 | L1: 0.0649 | SSIM: 0.0772 | Color: 0.0710
+  Epoch  66 | Batch   80/100 | Loss: 0.1023 | L1: 0.0791 | SSIM: 0.1392 | Color: 0.0496
+  Epoch  66 | Batch  100/100 | Loss: 0.1167 | L1: 0.0948 | SSIM: 0.1043 | Color: 0.0645
+Epoch  66/200 | Loss: 0.1024 | L1: 0.0794 | LR: 4.00e-05 | Time: 246.1s
+  Epoch  67 | Batch   20/100 | Loss: 0.1000 | L1: 0.0792 | SSIM: 0.1205 | Color: 0.0396
+  Epoch  67 | Batch   40/100 | Loss: 0.0817 | L1: 0.0625 | SSIM: 0.1026 | Color: 0.0469
+  Epoch  67 | Batch   60/100 | Loss: 0.0971 | L1: 0.0754 | SSIM: 0.1066 | Color: 0.0477
+  Epoch  67 | Batch   80/100 | Loss: 0.1097 | L1: 0.0854 | SSIM: 0.1378 | Color: 0.0609
+  Epoch  67 | Batch  100/100 | Loss: 0.0970 | L1: 0.0745 | SSIM: 0.1126 | Color: 0.0566
+Epoch  67/200 | Loss: 0.1029 | L1: 0.0800 | LR: 3.97e-05 | Time: 253.1s
+  Epoch  68 | Batch   20/100 | Loss: 0.1000 | L1: 0.0824 | SSIM: 0.0876 | Color: 0.0557
+  Epoch  68 | Batch   40/100 | Loss: 0.1191 | L1: 0.0955 | SSIM: 0.1321 | Color: 0.0569
+  Epoch  68 | Batch   60/100 | Loss: 0.0969 | L1: 0.0746 | SSIM: 0.1182 | Color: 0.0600
+  Epoch  68 | Batch   80/100 | Loss: 0.0924 | L1: 0.0714 | SSIM: 0.1071 | Color: 0.0481
+  Epoch  68 | Batch  100/100 | Loss: 0.0792 | L1: 0.0595 | SSIM: 0.0871 | Color: 0.0566
+Epoch  68/200 | Loss: 0.0995 | L1: 0.0769 | LR: 3.94e-05 | Time: 255.6s
+  Epoch  69 | Batch   20/100 | Loss: 0.1173 | L1: 0.0908 | SSIM: 0.1444 | Color: 0.0564
+  Epoch  69 | Batch   40/100 | Loss: 0.1028 | L1: 0.0825 | SSIM: 0.0942 | Color: 0.0502
+  Epoch  69 | Batch   60/100 | Loss: 0.1544 | L1: 0.1227 | SSIM: 0.1598 | Color: 0.0891
+  Epoch  69 | Batch   80/100 | Loss: 0.0921 | L1: 0.0740 | SSIM: 0.0789 | Color: 0.0582
+  Epoch  69 | Batch  100/100 | Loss: 0.0667 | L1: 0.0483 | SSIM: 0.0844 | Color: 0.0468
+Epoch  69/200 | Loss: 0.1018 | L1: 0.0793 | LR: 3.90e-05 | Time: 239.6s
+  Epoch  70 | Batch   20/100 | Loss: 0.0711 | L1: 0.0527 | SSIM: 0.0843 | Color: 0.0471
+  Epoch  70 | Batch   40/100 | Loss: 0.0841 | L1: 0.0605 | SSIM: 0.1428 | Color: 0.0394
+  Epoch  70 | Batch   60/100 | Loss: 0.0979 | L1: 0.0732 | SSIM: 0.1375 | Color: 0.0512
+  Epoch  70 | Batch   80/100 | Loss: 0.0834 | L1: 0.0651 | SSIM: 0.0793 | Color: 0.0491
+  Epoch  70 | Batch  100/100 | Loss: 0.1127 | L1: 0.0890 | SSIM: 0.1195 | Color: 0.0630
+Epoch  70/200 | Loss: 0.0992 | L1: 0.0768 | LR: 3.87e-05 | Time: 242.2s
+  Val | Loss: 0.1106 | PSNR: 19.72 dB | SSIM: 0.8162
+  Epoch  71 | Batch   20/100 | Loss: 0.1188 | L1: 0.0890 | SSIM: 0.1468 | Color: 0.0755
+  Epoch  71 | Batch   40/100 | Loss: 0.0770 | L1: 0.0559 | SSIM: 0.1045 | Color: 0.0520
+  Epoch  71 | Batch   60/100 | Loss: 0.0984 | L1: 0.0739 | SSIM: 0.1149 | Color: 0.0616
+  Epoch  71 | Batch   80/100 | Loss: 0.1359 | L1: 0.1056 | SSIM: 0.1583 | Color: 0.0761
+  Epoch  71 | Batch  100/100 | Loss: 0.1045 | L1: 0.0793 | SSIM: 0.1364 | Color: 0.0638
+Epoch  71/200 | Loss: 0.1004 | L1: 0.0778 | LR: 3.83e-05 | Time: 239.3s
+  Epoch  72 | Batch   20/100 | Loss: 0.0840 | L1: 0.0639 | SSIM: 0.0969 | Color: 0.0620
+  Epoch  72 | Batch   40/100 | Loss: 0.0906 | L1: 0.0658 | SSIM: 0.1135 | Color: 0.0779
+  Epoch  72 | Batch   60/100 | Loss: 0.1470 | L1: 0.1163 | SSIM: 0.1738 | Color: 0.0610
+  Epoch  72 | Batch   80/100 | Loss: 0.1155 | L1: 0.0920 | SSIM: 0.1266 | Color: 0.0640
+  Epoch  72 | Batch  100/100 | Loss: 0.1156 | L1: 0.0923 | SSIM: 0.1199 | Color: 0.0474
+Epoch  72/200 | Loss: 0.1001 | L1: 0.0778 | LR: 3.80e-05 | Time: 237.4s
+  Epoch  73 | Batch   20/100 | Loss: 0.1212 | L1: 0.0928 | SSIM: 0.1443 | Color: 0.0707
+  Epoch  73 | Batch   40/100 | Loss: 0.0970 | L1: 0.0776 | SSIM: 0.0878 | Color: 0.0583
+  Epoch  73 | Batch   60/100 | Loss: 0.0823 | L1: 0.0634 | SSIM: 0.0922 | Color: 0.0526
+  Epoch  73 | Batch   80/100 | Loss: 0.0875 | L1: 0.0686 | SSIM: 0.0905 | Color: 0.0521
+  Epoch  73 | Batch  100/100 | Loss: 0.0855 | L1: 0.0636 | SSIM: 0.1042 | Color: 0.0580
+Epoch  73/200 | Loss: 0.1011 | L1: 0.0785 | LR: 3.76e-05 | Time: 232.8s
+  Epoch  74 | Batch   20/100 | Loss: 0.1392 | L1: 0.1169 | SSIM: 0.1369 | Color: 0.0481
+  Epoch  74 | Batch   40/100 | Loss: 0.0811 | L1: 0.0628 | SSIM: 0.0862 | Color: 0.0472
+  Epoch  74 | Batch   60/100 | Loss: 0.0953 | L1: 0.0717 | SSIM: 0.1246 | Color: 0.0457
+  Epoch  74 | Batch   80/100 | Loss: 0.0811 | L1: 0.0626 | SSIM: 0.0845 | Color: 0.0448
+  Epoch  74 | Batch  100/100 | Loss: 0.0906 | L1: 0.0674 | SSIM: 0.1068 | Color: 0.0632
+Epoch  74/200 | Loss: 0.0992 | L1: 0.0770 | LR: 3.73e-05 | Time: 241.1s
+  Epoch  75 | Batch   20/100 | Loss: 0.0986 | L1: 0.0740 | SSIM: 0.1322 | Color: 0.0490
+  Epoch  75 | Batch   40/100 | Loss: 0.0891 | L1: 0.0631 | SSIM: 0.1353 | Color: 0.0579
+  Epoch  75 | Batch   60/100 | Loss: 0.0959 | L1: 0.0752 | SSIM: 0.1166 | Color: 0.0437
+  Epoch  75 | Batch   80/100 | Loss: 0.0910 | L1: 0.0731 | SSIM: 0.0825 | Color: 0.0537
+  Epoch  75 | Batch  100/100 | Loss: 0.1168 | L1: 0.0895 | SSIM: 0.1448 | Color: 0.0609
+Epoch  75/200 | Loss: 0.1003 | L1: 0.0779 | LR: 3.69e-05 | Time: 250.2s
+  Val | Loss: 0.1035 | PSNR: 20.32 dB | SSIM: 0.8267
+  [BEST] New best model at epoch 75 (PSNR: 20.32 dB, SSIM: 0.8267)
+  Epoch  76 | Batch   20/100 | Loss: 0.0962 | L1: 0.0762 | SSIM: 0.1018 | Color: 0.0573
+  Epoch  76 | Batch   40/100 | Loss: 0.0827 | L1: 0.0614 | SSIM: 0.1217 | Color: 0.0474
+  Epoch  76 | Batch   60/100 | Loss: 0.1175 | L1: 0.0907 | SSIM: 0.1553 | Color: 0.0617
+  Epoch  76 | Batch   80/100 | Loss: 0.0892 | L1: 0.0674 | SSIM: 0.1025 | Color: 0.0626
+  Epoch  76 | Batch  100/100 | Loss: 0.1046 | L1: 0.0853 | SSIM: 0.1220 | Color: 0.0458
+Epoch  76/200 | Loss: 0.0971 | L1: 0.0752 | LR: 3.66e-05 | Time: 234.3s
+  Epoch  77 | Batch   20/100 | Loss: 0.0818 | L1: 0.0672 | SSIM: 0.0563 | Color: 0.0591
+  Epoch  77 | Batch   40/100 | Loss: 0.0639 | L1: 0.0453 | SSIM: 0.0943 | Color: 0.0464
+  Epoch  77 | Batch   60/100 | Loss: 0.0765 | L1: 0.0568 | SSIM: 0.0955 | Color: 0.0522
+  Epoch  77 | Batch   80/100 | Loss: 0.0938 | L1: 0.0721 | SSIM: 0.1142 | Color: 0.0524
+  Epoch  77 | Batch  100/100 | Loss: 0.0950 | L1: 0.0730 | SSIM: 0.1288 | Color: 0.0497
+Epoch  77/200 | Loss: 0.0984 | L1: 0.0763 | LR: 3.62e-05 | Time: 234.5s
+  Epoch  78 | Batch   20/100 | Loss: 0.0781 | L1: 0.0591 | SSIM: 0.0851 | Color: 0.0583
+  Epoch  78 | Batch   40/100 | Loss: 0.0726 | L1: 0.0531 | SSIM: 0.1006 | Color: 0.0528
+  Epoch  78 | Batch   60/100 | Loss: 0.1101 | L1: 0.0864 | SSIM: 0.1293 | Color: 0.0511
+  Epoch  78 | Batch   80/100 | Loss: 0.0813 | L1: 0.0637 | SSIM: 0.0813 | Color: 0.0475
+  Epoch  78 | Batch  100/100 | Loss: 0.1113 | L1: 0.0910 | SSIM: 0.1051 | Color: 0.0616
+Epoch  78/200 | Loss: 0.1000 | L1: 0.0779 | LR: 3.58e-05 | Time: 234.6s
+  Epoch  79 | Batch   20/100 | Loss: 0.0908 | L1: 0.0649 | SSIM: 0.1328 | Color: 0.0734
+  Epoch  79 | Batch   40/100 | Loss: 0.0752 | L1: 0.0565 | SSIM: 0.0846 | Color: 0.0622
+  Epoch  79 | Batch   60/100 | Loss: 0.1118 | L1: 0.0903 | SSIM: 0.1083 | Color: 0.0582
+  Epoch  79 | Batch   80/100 | Loss: 0.1030 | L1: 0.0823 | SSIM: 0.0978 | Color: 0.0622
+  Epoch  79 | Batch  100/100 | Loss: 0.1160 | L1: 0.0854 | SSIM: 0.1801 | Color: 0.0588
+Epoch  79/200 | Loss: 0.0981 | L1: 0.0765 | LR: 3.54e-05 | Time: 234.5s
+  Epoch  80 | Batch   20/100 | Loss: 0.1179 | L1: 0.0951 | SSIM: 0.1257 | Color: 0.0560
+  Epoch  80 | Batch   40/100 | Loss: 0.0877 | L1: 0.0693 | SSIM: 0.0876 | Color: 0.0558
+  Epoch  80 | Batch   60/100 | Loss: 0.1147 | L1: 0.0891 | SSIM: 0.1441 | Color: 0.0455
+  Epoch  80 | Batch   80/100 | Loss: 0.0744 | L1: 0.0562 | SSIM: 0.1041 | Color: 0.0399
+  Epoch  80 | Batch  100/100 | Loss: 0.1146 | L1: 0.0936 | SSIM: 0.1052 | Color: 0.0585
+Epoch  80/200 | Loss: 0.0990 | L1: 0.0772 | LR: 3.51e-05 | Time: 233.9s
+  Val | Loss: 0.1077 | PSNR: 20.07 dB | SSIM: 0.8233
+  Epoch  81 | Batch   20/100 | Loss: 0.1277 | L1: 0.1032 | SSIM: 0.1270 | Color: 0.0700
+  Epoch  81 | Batch   40/100 | Loss: 0.0987 | L1: 0.0794 | SSIM: 0.0948 | Color: 0.0484
+  Epoch  81 | Batch   60/100 | Loss: 0.0851 | L1: 0.0666 | SSIM: 0.0885 | Color: 0.0518
+  Epoch  81 | Batch   80/100 | Loss: 0.0961 | L1: 0.0718 | SSIM: 0.1349 | Color: 0.0619
+  Epoch  81 | Batch  100/100 | Loss: 0.0907 | L1: 0.0684 | SSIM: 0.1450 | Color: 0.0429
+Epoch  81/200 | Loss: 0.0999 | L1: 0.0777 | LR: 3.47e-05 | Time: 234.1s
+  Epoch  82 | Batch   20/100 | Loss: 0.0900 | L1: 0.0670 | SSIM: 0.1172 | Color: 0.0523
+  Epoch  82 | Batch   40/100 | Loss: 0.0870 | L1: 0.0635 | SSIM: 0.1291 | Color: 0.0650
+  Epoch  82 | Batch   60/100 | Loss: 0.0974 | L1: 0.0741 | SSIM: 0.1287 | Color: 0.0526
+  Epoch  82 | Batch   80/100 | Loss: 0.0956 | L1: 0.0722 | SSIM: 0.1470 | Color: 0.0523
+  Epoch  82 | Batch  100/100 | Loss: 0.0911 | L1: 0.0696 | SSIM: 0.1215 | Color: 0.0495
+Epoch  82/200 | Loss: 0.0985 | L1: 0.0767 | LR: 3.43e-05 | Time: 234.0s
+  Epoch  83 | Batch   20/100 | Loss: 0.0880 | L1: 0.0681 | SSIM: 0.0912 | Color: 0.0581
+  Epoch  83 | Batch   40/100 | Loss: 0.0999 | L1: 0.0777 | SSIM: 0.1325 | Color: 0.0442
+  Epoch  83 | Batch   60/100 | Loss: 0.1077 | L1: 0.0867 | SSIM: 0.1006 | Color: 0.0600
+  Epoch  83 | Batch   80/100 | Loss: 0.0991 | L1: 0.0823 | SSIM: 0.0799 | Color: 0.0527
+  Epoch  83 | Batch  100/100 | Loss: 0.1084 | L1: 0.0888 | SSIM: 0.1111 | Color: 0.0505
+Epoch  83/200 | Loss: 0.0979 | L1: 0.0763 | LR: 3.39e-05 | Time: 234.8s
+  Epoch  84 | Batch   20/100 | Loss: 0.0862 | L1: 0.0691 | SSIM: 0.0706 | Color: 0.0551
+  Epoch  84 | Batch   40/100 | Loss: 0.1146 | L1: 0.0933 | SSIM: 0.1105 | Color: 0.0518
+  Epoch  84 | Batch   60/100 | Loss: 0.1213 | L1: 0.0927 | SSIM: 0.1553 | Color: 0.0708
+  Epoch  84 | Batch   80/100 | Loss: 0.0890 | L1: 0.0729 | SSIM: 0.0727 | Color: 0.0445
+  Epoch  84 | Batch  100/100 | Loss: 0.0946 | L1: 0.0744 | SSIM: 0.1009 | Color: 0.0566
+Epoch  84/200 | Loss: 0.0989 | L1: 0.0771 | LR: 3.35e-05 | Time: 234.9s
+  Epoch  85 | Batch   20/100 | Loss: 0.0848 | L1: 0.0656 | SSIM: 0.0865 | Color: 0.0581
+  Epoch  85 | Batch   40/100 | Loss: 0.0961 | L1: 0.0747 | SSIM: 0.1085 | Color: 0.0507
+  Epoch  85 | Batch   60/100 | Loss: 0.1042 | L1: 0.0833 | SSIM: 0.0984 | Color: 0.0730
+  Epoch  85 | Batch   80/100 | Loss: 0.1271 | L1: 0.1020 | SSIM: 0.1286 | Color: 0.0649
+  Epoch  85 | Batch  100/100 | Loss: 0.0831 | L1: 0.0645 | SSIM: 0.0884 | Color: 0.0473
+Epoch  85/200 | Loss: 0.0984 | L1: 0.0768 | LR: 3.32e-05 | Time: 236.6s
+  Val | Loss: 0.1058 | PSNR: 20.10 dB | SSIM: 0.8287
+  Epoch  86 | Batch   20/100 | Loss: 0.1104 | L1: 0.0846 | SSIM: 0.1415 | Color: 0.0576
+  Epoch  86 | Batch   40/100 | Loss: 0.0903 | L1: 0.0676 | SSIM: 0.1099 | Color: 0.0638
+  Epoch  86 | Batch   60/100 | Loss: 0.1146 | L1: 0.0905 | SSIM: 0.1477 | Color: 0.0608
+  Epoch  86 | Batch   80/100 | Loss: 0.0936 | L1: 0.0694 | SSIM: 0.1160 | Color: 0.0547
+  Epoch  86 | Batch  100/100 | Loss: 0.1104 | L1: 0.0887 | SSIM: 0.1116 | Color: 0.0504
+Epoch  86/200 | Loss: 0.0957 | L1: 0.0743 | LR: 3.28e-05 | Time: 234.5s
+  Epoch  87 | Batch   20/100 | Loss: 0.1045 | L1: 0.0827 | SSIM: 0.1207 | Color: 0.0492
+  Epoch  87 | Batch   40/100 | Loss: 0.1083 | L1: 0.0834 | SSIM: 0.1373 | Color: 0.0619
+  Epoch  87 | Batch   60/100 | Loss: 0.1106 | L1: 0.0862 | SSIM: 0.1372 | Color: 0.0601
+  Epoch  87 | Batch   80/100 | Loss: 0.1101 | L1: 0.0849 | SSIM: 0.1458 | Color: 0.0633
+  Epoch  87 | Batch  100/100 | Loss: 0.0905 | L1: 0.0698 | SSIM: 0.1094 | Color: 0.0555
+Epoch  87/200 | Loss: 0.0970 | L1: 0.0756 | LR: 3.24e-05 | Time: 234.6s
+  Epoch  88 | Batch   20/100 | Loss: 0.0885 | L1: 0.0686 | SSIM: 0.0971 | Color: 0.0406
+  Epoch  88 | Batch   40/100 | Loss: 0.0930 | L1: 0.0706 | SSIM: 0.1321 | Color: 0.0557
+  Epoch  88 | Batch   60/100 | Loss: 0.1292 | L1: 0.1047 | SSIM: 0.1378 | Color: 0.0470
+  Epoch  88 | Batch   80/100 | Loss: 0.0826 | L1: 0.0631 | SSIM: 0.0762 | Color: 0.0634
+  Epoch  88 | Batch  100/100 | Loss: 0.0868 | L1: 0.0669 | SSIM: 0.1051 | Color: 0.0611
+Epoch  88/200 | Loss: 0.0968 | L1: 0.0754 | LR: 3.20e-05 | Time: 234.0s
+  Epoch  89 | Batch   20/100 | Loss: 0.0890 | L1: 0.0693 | SSIM: 0.1066 | Color: 0.0518
+  Epoch  89 | Batch   40/100 | Loss: 0.1032 | L1: 0.0785 | SSIM: 0.1267 | Color: 0.0619
+  Epoch  89 | Batch   60/100 | Loss: 0.0637 | L1: 0.0465 | SSIM: 0.0971 | Color: 0.0392
+  Epoch  89 | Batch   80/100 | Loss: 0.0995 | L1: 0.0791 | SSIM: 0.0928 | Color: 0.0464
+  Epoch  89 | Batch  100/100 | Loss: 0.0910 | L1: 0.0715 | SSIM: 0.0828 | Color: 0.0626
+Epoch  89/200 | Loss: 0.0969 | L1: 0.0758 | LR: 3.16e-05 | Time: 245.0s
+  Epoch  90 | Batch   20/100 | Loss: 0.0987 | L1: 0.0752 | SSIM: 0.1333 | Color: 0.0538
+  Epoch  90 | Batch   40/100 | Loss: 0.0823 | L1: 0.0632 | SSIM: 0.0936 | Color: 0.0556
+  Epoch  90 | Batch   60/100 | Loss: 0.1152 | L1: 0.0913 | SSIM: 0.1253 | Color: 0.0592
+  Epoch  90 | Batch   80/100 | Loss: 0.0937 | L1: 0.0712 | SSIM: 0.1180 | Color: 0.0690
+  Epoch  90 | Batch  100/100 | Loss: 0.1053 | L1: 0.0887 | SSIM: 0.0890 | Color: 0.0398
+Epoch  90/200 | Loss: 0.0960 | L1: 0.0745 | LR: 3.12e-05 | Time: 256.3s
+  Val | Loss: 0.1051 | PSNR: 20.07 dB | SSIM: 0.8311
+  Epoch  91 | Batch   20/100 | Loss: 0.0819 | L1: 0.0657 | SSIM: 0.0824 | Color: 0.0435
+  Epoch  91 | Batch   40/100 | Loss: 0.0974 | L1: 0.0754 | SSIM: 0.1060 | Color: 0.0665
+  Epoch  91 | Batch   60/100 | Loss: 0.0770 | L1: 0.0602 | SSIM: 0.0764 | Color: 0.0455
+  Epoch  91 | Batch   80/100 | Loss: 0.0738 | L1: 0.0574 | SSIM: 0.0682 | Color: 0.0441
+  Epoch  91 | Batch  100/100 | Loss: 0.1250 | L1: 0.1010 | SSIM: 0.1412 | Color: 0.0495
+Epoch  91/200 | Loss: 0.0976 | L1: 0.0763 | LR: 3.08e-05 | Time: 239.0s
+  Epoch  92 | Batch   20/100 | Loss: 0.0809 | L1: 0.0593 | SSIM: 0.1171 | Color: 0.0470
+  Epoch  92 | Batch   40/100 | Loss: 0.0796 | L1: 0.0635 | SSIM: 0.0735 | Color: 0.0471
+  Epoch  92 | Batch   60/100 | Loss: 0.1078 | L1: 0.0834 | SSIM: 0.1380 | Color: 0.0592
+  Epoch  92 | Batch   80/100 | Loss: 0.1087 | L1: 0.0876 | SSIM: 0.1068 | Color: 0.0743
+  Epoch  92 | Batch  100/100 | Loss: 0.0972 | L1: 0.0724 | SSIM: 0.1327 | Color: 0.0649
+Epoch  92/200 | Loss: 0.0959 | L1: 0.0748 | LR: 3.04e-05 | Time: 234.2s
+  Epoch  93 | Batch   20/100 | Loss: 0.1012 | L1: 0.0777 | SSIM: 0.1401 | Color: 0.0518
+  Epoch  93 | Batch   40/100 | Loss: 0.0778 | L1: 0.0620 | SSIM: 0.0819 | Color: 0.0438
+  Epoch  93 | Batch   60/100 | Loss: 0.0772 | L1: 0.0589 | SSIM: 0.0835 | Color: 0.0511
+  Epoch  93 | Batch   80/100 | Loss: 0.0980 | L1: 0.0754 | SSIM: 0.1042 | Color: 0.0646
+  Epoch  93 | Batch  100/100 | Loss: 0.0796 | L1: 0.0593 | SSIM: 0.0993 | Color: 0.0547
+Epoch  93/200 | Loss: 0.0977 | L1: 0.0763 | LR: 3.00e-05 | Time: 234.2s
+  Epoch  94 | Batch   20/100 | Loss: 0.0860 | L1: 0.0636 | SSIM: 0.1253 | Color: 0.0525
+  Epoch  94 | Batch   40/100 | Loss: 0.1228 | L1: 0.1003 | SSIM: 0.1228 | Color: 0.0513
+  Epoch  94 | Batch   60/100 | Loss: 0.0762 | L1: 0.0556 | SSIM: 0.1099 | Color: 0.0435
+  Epoch  94 | Batch   80/100 | Loss: 0.1048 | L1: 0.0778 | SSIM: 0.1474 | Color: 0.0651
+  Epoch  94 | Batch  100/100 | Loss: 0.0617 | L1: 0.0482 | SSIM: 0.0718 | Color: 0.0373
+Epoch  94/200 | Loss: 0.0956 | L1: 0.0747 | LR: 2.96e-05 | Time: 234.8s
+  Epoch  95 | Batch   20/100 | Loss: 0.0870 | L1: 0.0635 | SSIM: 0.1057 | Color: 0.0554
+  Epoch  95 | Batch   40/100 | Loss: 0.0910 | L1: 0.0701 | SSIM: 0.1101 | Color: 0.0522
+  Epoch  95 | Batch   60/100 | Loss: 0.1006 | L1: 0.0747 | SSIM: 0.1181 | Color: 0.0633
+  Epoch  95 | Batch   80/100 | Loss: 0.0874 | L1: 0.0689 | SSIM: 0.0838 | Color: 0.0685
+  Epoch  95 | Batch  100/100 | Loss: 0.0828 | L1: 0.0634 | SSIM: 0.0967 | Color: 0.0590
+Epoch  95/200 | Loss: 0.0962 | L1: 0.0752 | LR: 2.92e-05 | Time: 234.8s
+  Val | Loss: 0.1031 | PSNR: 20.30 dB | SSIM: 0.8327
+  Epoch  96 | Batch   20/100 | Loss: 0.0773 | L1: 0.0616 | SSIM: 0.0795 | Color: 0.0398
+  Epoch  96 | Batch   40/100 | Loss: 0.1054 | L1: 0.0814 | SSIM: 0.1302 | Color: 0.0537
+  Epoch  96 | Batch   60/100 | Loss: 0.1229 | L1: 0.0986 | SSIM: 0.1360 | Color: 0.0548
+  Epoch  96 | Batch   80/100 | Loss: 0.1372 | L1: 0.1067 | SSIM: 0.1771 | Color: 0.0696
+  Epoch  96 | Batch  100/100 | Loss: 0.1086 | L1: 0.0851 | SSIM: 0.1134 | Color: 0.0705
+Epoch  96/200 | Loss: 0.0943 | L1: 0.0737 | LR: 2.87e-05 | Time: 234.3s
+  Epoch  97 | Batch   20/100 | Loss: 0.1055 | L1: 0.0853 | SSIM: 0.1085 | Color: 0.0521
+  Epoch  97 | Batch   40/100 | Loss: 0.0839 | L1: 0.0644 | SSIM: 0.0965 | Color: 0.0533
+  Epoch  97 | Batch   60/100 | Loss: 0.1300 | L1: 0.1062 | SSIM: 0.1192 | Color: 0.0700
+  Epoch  97 | Batch   80/100 | Loss: 0.1002 | L1: 0.0787 | SSIM: 0.1238 | Color: 0.0487
+  Epoch  97 | Batch  100/100 | Loss: 0.0723 | L1: 0.0562 | SSIM: 0.0700 | Color: 0.0480
+Epoch  97/200 | Loss: 0.0943 | L1: 0.0732 | LR: 2.83e-05 | Time: 234.5s
+  Epoch  98 | Batch   20/100 | Loss: 0.0646 | L1: 0.0499 | SSIM: 0.0691 | Color: 0.0376
+  Epoch  98 | Batch   40/100 | Loss: 0.0954 | L1: 0.0728 | SSIM: 0.1311 | Color: 0.0474
+  Epoch  98 | Batch   60/100 | Loss: 0.1146 | L1: 0.0916 | SSIM: 0.1391 | Color: 0.0422
+  Epoch  98 | Batch   80/100 | Loss: 0.0877 | L1: 0.0669 | SSIM: 0.1107 | Color: 0.0477
+  Epoch  98 | Batch  100/100 | Loss: 0.0865 | L1: 0.0667 | SSIM: 0.1046 | Color: 0.0515
+Epoch  98/200 | Loss: 0.0932 | L1: 0.0724 | LR: 2.79e-05 | Time: 234.5s
+  Epoch  99 | Batch   20/100 | Loss: 0.0851 | L1: 0.0655 | SSIM: 0.0989 | Color: 0.0527
+  Epoch  99 | Batch   40/100 | Loss: 0.1181 | L1: 0.1015 | SSIM: 0.0826 | Color: 0.0460
+  Epoch  99 | Batch   60/100 | Loss: 0.1105 | L1: 0.0880 | SSIM: 0.1411 | Color: 0.0490
+  Epoch  99 | Batch   80/100 | Loss: 0.0777 | L1: 0.0602 | SSIM: 0.0871 | Color: 0.0508
+  Epoch  99 | Batch  100/100 | Loss: 0.0822 | L1: 0.0645 | SSIM: 0.0800 | Color: 0.0472
+Epoch  99/200 | Loss: 0.0937 | L1: 0.0732 | LR: 2.75e-05 | Time: 234.6s
+  Epoch 100 | Batch   20/100 | Loss: 0.0853 | L1: 0.0638 | SSIM: 0.1180 | Color: 0.0458
+  Epoch 100 | Batch   40/100 | Loss: 0.0747 | L1: 0.0596 | SSIM: 0.0745 | Color: 0.0474
+  Epoch 100 | Batch   60/100 | Loss: 0.0824 | L1: 0.0653 | SSIM: 0.0778 | Color: 0.0528
+  Epoch 100 | Batch   80/100 | Loss: 0.0898 | L1: 0.0743 | SSIM: 0.0657 | Color: 0.0577
+  Epoch 100 | Batch  100/100 | Loss: 0.1005 | L1: 0.0772 | SSIM: 0.1107 | Color: 0.0741
+Epoch 100/200 | Loss: 0.0939 | L1: 0.0732 | LR: 2.71e-05 | Time: 234.0s
+  Val | Loss: 0.1035 | PSNR: 20.25 dB | SSIM: 0.8335
+  Epoch 101 | Batch   20/100 | Loss: 0.1068 | L1: 0.0829 | SSIM: 0.1350 | Color: 0.0591
+  Epoch 101 | Batch   40/100 | Loss: 0.0794 | L1: 0.0620 | SSIM: 0.0857 | Color: 0.0380
+  Epoch 101 | Batch   60/100 | Loss: 0.1016 | L1: 0.0783 | SSIM: 0.1206 | Color: 0.0631
+  Epoch 101 | Batch   80/100 | Loss: 0.0712 | L1: 0.0561 | SSIM: 0.0696 | Color: 0.0417
+  Epoch 101 | Batch  100/100 | Loss: 0.1147 | L1: 0.0923 | SSIM: 0.1328 | Color: 0.0553
+Epoch 101/200 | Loss: 0.0948 | L1: 0.0741 | LR: 2.67e-05 | Time: 234.1s
+  Epoch 102 | Batch   20/100 | Loss: 0.1005 | L1: 0.0752 | SSIM: 0.1220 | Color: 0.0591
+  Epoch 102 | Batch   40/100 | Loss: 0.0932 | L1: 0.0729 | SSIM: 0.1003 | Color: 0.0579
+  Epoch 102 | Batch   60/100 | Loss: 0.0904 | L1: 0.0691 | SSIM: 0.1034 | Color: 0.0479
+  Epoch 102 | Batch   80/100 | Loss: 0.0860 | L1: 0.0668 | SSIM: 0.0990 | Color: 0.0506
+  Epoch 102 | Batch  100/100 | Loss: 0.0632 | L1: 0.0485 | SSIM: 0.0619 | Color: 0.0414
+Epoch 102/200 | Loss: 0.0951 | L1: 0.0741 | LR: 2.63e-05 | Time: 234.5s
+  Epoch 103 | Batch   20/100 | Loss: 0.0947 | L1: 0.0760 | SSIM: 0.1079 | Color: 0.0456
+  Epoch 103 | Batch   40/100 | Loss: 0.0923 | L1: 0.0727 | SSIM: 0.1006 | Color: 0.0483
+  Epoch 103 | Batch   60/100 | Loss: 0.0856 | L1: 0.0648 | SSIM: 0.1115 | Color: 0.0579
+  Epoch 103 | Batch   80/100 | Loss: 0.0937 | L1: 0.0713 | SSIM: 0.1110 | Color: 0.0673
+  Epoch 103 | Batch  100/100 | Loss: 0.0834 | L1: 0.0640 | SSIM: 0.0941 | Color: 0.0493
+Epoch 103/200 | Loss: 0.0951 | L1: 0.0742 | LR: 2.59e-05 | Time: 234.5s
+  Epoch 104 | Batch   20/100 | Loss: 0.1025 | L1: 0.0826 | SSIM: 0.0975 | Color: 0.0570
+  Epoch 104 | Batch   40/100 | Loss: 0.0939 | L1: 0.0716 | SSIM: 0.1286 | Color: 0.0527
+  Epoch 104 | Batch   60/100 | Loss: 0.1111 | L1: 0.0939 | SSIM: 0.0839 | Color: 0.0481
+  Epoch 104 | Batch   80/100 | Loss: 0.0922 | L1: 0.0721 | SSIM: 0.1090 | Color: 0.0584
+  Epoch 104 | Batch  100/100 | Loss: 0.0943 | L1: 0.0715 | SSIM: 0.1309 | Color: 0.0576
+Epoch 104/200 | Loss: 0.0948 | L1: 0.0740 | LR: 2.55e-05 | Time: 234.1s
+  Epoch 105 | Batch   20/100 | Loss: 0.0849 | L1: 0.0661 | SSIM: 0.0926 | Color: 0.0500
+  Epoch 105 | Batch   40/100 | Loss: 0.0826 | L1: 0.0638 | SSIM: 0.0966 | Color: 0.0500
+  Epoch 105 | Batch   60/100 | Loss: 0.0810 | L1: 0.0605 | SSIM: 0.1007 | Color: 0.0473
+  Epoch 105 | Batch   80/100 | Loss: 0.0845 | L1: 0.0652 | SSIM: 0.0924 | Color: 0.0593
+  Epoch 105 | Batch  100/100 | Loss: 0.0670 | L1: 0.0517 | SSIM: 0.0667 | Color: 0.0447
+Epoch 105/200 | Loss: 0.0950 | L1: 0.0742 | LR: 2.51e-05 | Time: 234.8s
+  Val | Loss: 0.1062 | PSNR: 20.01 dB | SSIM: 0.8326
+  Epoch 106 | Batch   20/100 | Loss: 0.0917 | L1: 0.0727 | SSIM: 0.1059 | Color: 0.0386
+  Epoch 106 | Batch   40/100 | Loss: 0.0743 | L1: 0.0571 | SSIM: 0.0848 | Color: 0.0446
+  Epoch 106 | Batch   60/100 | Loss: 0.0970 | L1: 0.0743 | SSIM: 0.0964 | Color: 0.0582
+  Epoch 106 | Batch   80/100 | Loss: 0.0742 | L1: 0.0608 | SSIM: 0.0589 | Color: 0.0317
+  Epoch 106 | Batch  100/100 | Loss: 0.0937 | L1: 0.0701 | SSIM: 0.1319 | Color: 0.0474
+Epoch 106/200 | Loss: 0.0949 | L1: 0.0742 | LR: 2.46e-05 | Time: 234.5s
+  Epoch 107 | Batch   20/100 | Loss: 0.0737 | L1: 0.0557 | SSIM: 0.0904 | Color: 0.0424
+  Epoch 107 | Batch   40/100 | Loss: 0.0935 | L1: 0.0726 | SSIM: 0.0956 | Color: 0.0623
+  Epoch 107 | Batch   60/100 | Loss: 0.0920 | L1: 0.0706 | SSIM: 0.1193 | Color: 0.0451
+  Epoch 107 | Batch   80/100 | Loss: 0.0939 | L1: 0.0726 | SSIM: 0.0979 | Color: 0.0785
+  Epoch 107 | Batch  100/100 | Loss: 0.0967 | L1: 0.0790 | SSIM: 0.0921 | Color: 0.0432
+Epoch 107/200 | Loss: 0.0912 | L1: 0.0711 | LR: 2.42e-05 | Time: 234.6s
+  Epoch 108 | Batch   20/100 | Loss: 0.1010 | L1: 0.0825 | SSIM: 0.0801 | Color: 0.0530
+  Epoch 108 | Batch   40/100 | Loss: 0.1082 | L1: 0.0803 | SSIM: 0.1475 | Color: 0.0692
+  Epoch 108 | Batch   60/100 | Loss: 0.0812 | L1: 0.0614 | SSIM: 0.0922 | Color: 0.0477
+  Epoch 108 | Batch   80/100 | Loss: 0.0840 | L1: 0.0649 | SSIM: 0.0977 | Color: 0.0552
+  Epoch 108 | Batch  100/100 | Loss: 0.0903 | L1: 0.0698 | SSIM: 0.1117 | Color: 0.0507
+Epoch 108/200 | Loss: 0.0932 | L1: 0.0730 | LR: 2.38e-05 | Time: 234.6s
+  Epoch 109 | Batch   20/100 | Loss: 0.0960 | L1: 0.0768 | SSIM: 0.0928 | Color: 0.0659
+  Epoch 109 | Batch   40/100 | Loss: 0.0709 | L1: 0.0573 | SSIM: 0.0650 | Color: 0.0423
+  Epoch 109 | Batch   60/100 | Loss: 0.1103 | L1: 0.0879 | SSIM: 0.1326 | Color: 0.0456
+  Epoch 109 | Batch   80/100 | Loss: 0.0931 | L1: 0.0695 | SSIM: 0.1224 | Color: 0.0487
+  Epoch 109 | Batch  100/100 | Loss: 0.0835 | L1: 0.0631 | SSIM: 0.0964 | Color: 0.0586
+Epoch 109/200 | Loss: 0.0917 | L1: 0.0714 | LR: 2.34e-05 | Time: 234.1s
+  Epoch 110 | Batch   20/100 | Loss: 0.0787 | L1: 0.0603 | SSIM: 0.0859 | Color: 0.0487
+  Epoch 110 | Batch   40/100 | Loss: 0.0866 | L1: 0.0675 | SSIM: 0.0976 | Color: 0.0507
+  Epoch 110 | Batch   60/100 | Loss: 0.0999 | L1: 0.0791 | SSIM: 0.1190 | Color: 0.0477
+  Epoch 110 | Batch   80/100 | Loss: 0.0693 | L1: 0.0549 | SSIM: 0.0658 | Color: 0.0411
+  Epoch 110 | Batch  100/100 | Loss: 0.0794 | L1: 0.0594 | SSIM: 0.0942 | Color: 0.0459
+Epoch 110/200 | Loss: 0.0924 | L1: 0.0721 | LR: 2.30e-05 | Time: 234.8s
+  Val | Loss: 0.1033 | PSNR: 20.21 dB | SSIM: 0.8379
+  Epoch 111 | Batch   20/100 | Loss: 0.0798 | L1: 0.0599 | SSIM: 0.1004 | Color: 0.0529
+  Epoch 111 | Batch   40/100 | Loss: 0.1181 | L1: 0.0883 | SSIM: 0.1769 | Color: 0.0648
+  Epoch 111 | Batch   60/100 | Loss: 0.0881 | L1: 0.0689 | SSIM: 0.0941 | Color: 0.0486
+  Epoch 111 | Batch   80/100 | Loss: 0.0907 | L1: 0.0688 | SSIM: 0.1282 | Color: 0.0399
+  Epoch 111 | Batch  100/100 | Loss: 0.0787 | L1: 0.0641 | SSIM: 0.0679 | Color: 0.0468
+Epoch 111/200 | Loss: 0.0914 | L1: 0.0713 | LR: 2.26e-05 | Time: 234.4s
+  Epoch 112 | Batch   20/100 | Loss: 0.1018 | L1: 0.0802 | SSIM: 0.1405 | Color: 0.0399
+  Epoch 112 | Batch   40/100 | Loss: 0.0592 | L1: 0.0453 | SSIM: 0.0569 | Color: 0.0445
+  Epoch 112 | Batch   60/100 | Loss: 0.0801 | L1: 0.0639 | SSIM: 0.0855 | Color: 0.0427
+  Epoch 112 | Batch   80/100 | Loss: 0.0900 | L1: 0.0721 | SSIM: 0.0863 | Color: 0.0520
+  Epoch 112 | Batch  100/100 | Loss: 0.0810 | L1: 0.0626 | SSIM: 0.0865 | Color: 0.0652
+Epoch 112/200 | Loss: 0.0909 | L1: 0.0708 | LR: 2.22e-05 | Time: 234.3s
+  Epoch 113 | Batch   20/100 | Loss: 0.0663 | L1: 0.0522 | SSIM: 0.0666 | Color: 0.0311
+  Epoch 113 | Batch   40/100 | Loss: 0.1029 | L1: 0.0796 | SSIM: 0.1384 | Color: 0.0445
+  Epoch 113 | Batch   60/100 | Loss: 0.0989 | L1: 0.0722 | SSIM: 0.1563 | Color: 0.0494
+  Epoch 113 | Batch   80/100 | Loss: 0.0913 | L1: 0.0712 | SSIM: 0.0942 | Color: 0.0446
+  Epoch 113 | Batch  100/100 | Loss: 0.0665 | L1: 0.0483 | SSIM: 0.0993 | Color: 0.0380
+Epoch 113/200 | Loss: 0.0902 | L1: 0.0703 | LR: 2.18e-05 | Time: 234.1s
+  Epoch 114 | Batch   20/100 | Loss: 0.0840 | L1: 0.0645 | SSIM: 0.0904 | Color: 0.0615
+  Epoch 114 | Batch   40/100 | Loss: 0.1060 | L1: 0.0825 | SSIM: 0.1157 | Color: 0.0572
+  Epoch 114 | Batch   60/100 | Loss: 0.0848 | L1: 0.0655 | SSIM: 0.0923 | Color: 0.0476
+  Epoch 114 | Batch   80/100 | Loss: 0.0788 | L1: 0.0610 | SSIM: 0.0906 | Color: 0.0535
+  Epoch 114 | Batch  100/100 | Loss: 0.0853 | L1: 0.0673 | SSIM: 0.0872 | Color: 0.0540
+Epoch 114/200 | Loss: 0.0918 | L1: 0.0719 | LR: 2.14e-05 | Time: 234.6s
+  Epoch 115 | Batch   20/100 | Loss: 0.0855 | L1: 0.0643 | SSIM: 0.1009 | Color: 0.0487
+  Epoch 115 | Batch   40/100 | Loss: 0.0947 | L1: 0.0741 | SSIM: 0.1015 | Color: 0.0498
+  Epoch 115 | Batch   60/100 | Loss: 0.0760 | L1: 0.0566 | SSIM: 0.1079 | Color: 0.0560
+  Epoch 115 | Batch   80/100 | Loss: 0.0926 | L1: 0.0685 | SSIM: 0.1230 | Color: 0.0559
+  Epoch 115 | Batch  100/100 | Loss: 0.0895 | L1: 0.0700 | SSIM: 0.1022 | Color: 0.0498
+Epoch 115/200 | Loss: 0.0910 | L1: 0.0708 | LR: 2.09e-05 | Time: 234.7s
+  Val | Loss: 0.1012 | PSNR: 20.43 dB | SSIM: 0.8414
+  [BEST] New best model at epoch 115 (PSNR: 20.43 dB, SSIM: 0.8414)
+  Epoch 116 | Batch   20/100 | Loss: 0.0763 | L1: 0.0568 | SSIM: 0.0858 | Color: 0.0476
+  Epoch 116 | Batch   40/100 | Loss: 0.1329 | L1: 0.1078 | SSIM: 0.1343 | Color: 0.0606
+  Epoch 116 | Batch   60/100 | Loss: 0.0972 | L1: 0.0773 | SSIM: 0.0939 | Color: 0.0577
+  Epoch 116 | Batch   80/100 | Loss: 0.0633 | L1: 0.0489 | SSIM: 0.0660 | Color: 0.0348
+  Epoch 116 | Batch  100/100 | Loss: 0.0909 | L1: 0.0745 | SSIM: 0.0840 | Color: 0.0500
+Epoch 116/200 | Loss: 0.0920 | L1: 0.0721 | LR: 2.05e-05 | Time: 236.2s
+  Epoch 117 | Batch   20/100 | Loss: 0.0862 | L1: 0.0658 | SSIM: 0.1044 | Color: 0.0429
+  Epoch 117 | Batch   40/100 | Loss: 0.0817 | L1: 0.0624 | SSIM: 0.0920 | Color: 0.0608
+  Epoch 117 | Batch   60/100 | Loss: 0.1111 | L1: 0.0818 | SSIM: 0.1402 | Color: 0.0677
+  Epoch 117 | Batch   80/100 | Loss: 0.0885 | L1: 0.0680 | SSIM: 0.1009 | Color: 0.0546
+  Epoch 117 | Batch  100/100 | Loss: 0.0856 | L1: 0.0633 | SSIM: 0.1022 | Color: 0.0690
+Epoch 117/200 | Loss: 0.0901 | L1: 0.0701 | LR: 2.01e-05 | Time: 234.8s
+  Epoch 118 | Batch   20/100 | Loss: 0.0832 | L1: 0.0637 | SSIM: 0.0907 | Color: 0.0506
+  Epoch 118 | Batch   40/100 | Loss: 0.1047 | L1: 0.0819 | SSIM: 0.1305 | Color: 0.0629
+  Epoch 118 | Batch   60/100 | Loss: 0.0894 | L1: 0.0663 | SSIM: 0.1244 | Color: 0.0573
+  Epoch 118 | Batch   80/100 | Loss: 0.0991 | L1: 0.0787 | SSIM: 0.0928 | Color: 0.0603
+  Epoch 118 | Batch  100/100 | Loss: 0.0918 | L1: 0.0719 | SSIM: 0.0885 | Color: 0.0543
+Epoch 118/200 | Loss: 0.0918 | L1: 0.0717 | LR: 1.97e-05 | Time: 234.5s
+  Epoch 119 | Batch   20/100 | Loss: 0.0900 | L1: 0.0691 | SSIM: 0.0913 | Color: 0.0766
+  Epoch 119 | Batch   40/100 | Loss: 0.0980 | L1: 0.0754 | SSIM: 0.1241 | Color: 0.0513
+  Epoch 119 | Batch   60/100 | Loss: 0.0931 | L1: 0.0721 | SSIM: 0.1143 | Color: 0.0535
+  Epoch 119 | Batch   80/100 | Loss: 0.0964 | L1: 0.0745 | SSIM: 0.1036 | Color: 0.0598
+  Epoch 119 | Batch  100/100 | Loss: 0.0649 | L1: 0.0494 | SSIM: 0.0720 | Color: 0.0401
+Epoch 119/200 | Loss: 0.0904 | L1: 0.0703 | LR: 1.93e-05 | Time: 234.1s
+  Epoch 120 | Batch   20/100 | Loss: 0.0809 | L1: 0.0604 | SSIM: 0.1008 | Color: 0.0471
+  Epoch 120 | Batch   40/100 | Loss: 0.0917 | L1: 0.0714 | SSIM: 0.1061 | Color: 0.0583
+  Epoch 120 | Batch   60/100 | Loss: 0.0970 | L1: 0.0764 | SSIM: 0.1047 | Color: 0.0631
+  Epoch 120 | Batch   80/100 | Loss: 0.1366 | L1: 0.1112 | SSIM: 0.1574 | Color: 0.0470
+  Epoch 120 | Batch  100/100 | Loss: 0.0914 | L1: 0.0707 | SSIM: 0.0955 | Color: 0.0669
+Epoch 120/200 | Loss: 0.0906 | L1: 0.0707 | LR: 1.89e-05 | Time: 236.1s
+  Val | Loss: 0.1018 | PSNR: 20.37 dB | SSIM: 0.8405
+  Epoch 121 | Batch   20/100 | Loss: 0.0781 | L1: 0.0606 | SSIM: 0.0913 | Color: 0.0539
+  Epoch 121 | Batch   40/100 | Loss: 0.0876 | L1: 0.0665 | SSIM: 0.1083 | Color: 0.0547
+  Epoch 121 | Batch   60/100 | Loss: 0.0757 | L1: 0.0576 | SSIM: 0.0789 | Color: 0.0572
+  Epoch 121 | Batch   80/100 | Loss: 0.0982 | L1: 0.0764 | SSIM: 0.1077 | Color: 0.0574
+  Epoch 121 | Batch  100/100 | Loss: 0.0764 | L1: 0.0585 | SSIM: 0.0774 | Color: 0.0486
+Epoch 121/200 | Loss: 0.0896 | L1: 0.0698 | LR: 1.85e-05 | Time: 245.2s
+  Epoch 122 | Batch   20/100 | Loss: 0.0530 | L1: 0.0423 | SSIM: 0.0483 | Color: 0.0311
+  Epoch 122 | Batch   40/100 | Loss: 0.0857 | L1: 0.0661 | SSIM: 0.0936 | Color: 0.0432
+  Epoch 122 | Batch   60/100 | Loss: 0.0930 | L1: 0.0709 | SSIM: 0.1362 | Color: 0.0420
+  Epoch 122 | Batch   80/100 | Loss: 0.0823 | L1: 0.0648 | SSIM: 0.0718 | Color: 0.0629
+  Epoch 122 | Batch  100/100 | Loss: 0.1021 | L1: 0.0828 | SSIM: 0.0861 | Color: 0.0584
+Epoch 122/200 | Loss: 0.0891 | L1: 0.0694 | LR: 1.81e-05 | Time: 259.5s
+  Epoch 123 | Batch   20/100 | Loss: 0.0990 | L1: 0.0773 | SSIM: 0.1154 | Color: 0.0558
+  Epoch 123 | Batch   40/100 | Loss: 0.0676 | L1: 0.0545 | SSIM: 0.0644 | Color: 0.0378
+  Epoch 123 | Batch   60/100 | Loss: 0.0993 | L1: 0.0809 | SSIM: 0.0832 | Color: 0.0634
+  Epoch 123 | Batch   80/100 | Loss: 0.1157 | L1: 0.0938 | SSIM: 0.1224 | Color: 0.0507
+  Epoch 123 | Batch  100/100 | Loss: 0.1042 | L1: 0.0820 | SSIM: 0.1187 | Color: 0.0565
+Epoch 123/200 | Loss: 0.0913 | L1: 0.0715 | LR: 1.77e-05 | Time: 248.7s
+  Epoch 124 | Batch   20/100 | Loss: 0.1008 | L1: 0.0775 | SSIM: 0.1119 | Color: 0.0503
+  Epoch 124 | Batch   40/100 | Loss: 0.0873 | L1: 0.0665 | SSIM: 0.0953 | Color: 0.0521
+  Epoch 124 | Batch   60/100 | Loss: 0.0847 | L1: 0.0685 | SSIM: 0.0694 | Color: 0.0563
+  Epoch 124 | Batch   80/100 | Loss: 0.0940 | L1: 0.0759 | SSIM: 0.0926 | Color: 0.0498
+  Epoch 124 | Batch  100/100 | Loss: 0.0922 | L1: 0.0706 | SSIM: 0.1238 | Color: 0.0382
+Epoch 124/200 | Loss: 0.0916 | L1: 0.0715 | LR: 1.73e-05 | Time: 425.1s
+  Epoch 125 | Batch   20/100 | Loss: 0.0734 | L1: 0.0562 | SSIM: 0.0821 | Color: 0.0400
+  Epoch 125 | Batch   40/100 | Loss: 0.0727 | L1: 0.0561 | SSIM: 0.0783 | Color: 0.0423
+  Epoch 125 | Batch   60/100 | Loss: 0.0800 | L1: 0.0610 | SSIM: 0.1106 | Color: 0.0368
+  Epoch 125 | Batch   80/100 | Loss: 0.0834 | L1: 0.0679 | SSIM: 0.0726 | Color: 0.0402
+  Epoch 125 | Batch  100/100 | Loss: 0.0979 | L1: 0.0774 | SSIM: 0.1021 | Color: 0.0596
+Epoch 125/200 | Loss: 0.0888 | L1: 0.0692 | LR: 1.69e-05 | Time: 405.9s
+  Val | Loss: 0.1026 | PSNR: 20.24 dB | SSIM: 0.8414
+  Epoch 126 | Batch   20/100 | Loss: 0.0925 | L1: 0.0731 | SSIM: 0.1069 | Color: 0.0488
+  Epoch 126 | Batch   40/100 | Loss: 0.1128 | L1: 0.0889 | SSIM: 0.1282 | Color: 0.0583
+  Epoch 126 | Batch   60/100 | Loss: 0.0916 | L1: 0.0733 | SSIM: 0.0757 | Color: 0.0597
+  Epoch 126 | Batch   80/100 | Loss: 0.0976 | L1: 0.0762 | SSIM: 0.1041 | Color: 0.0548
+  Epoch 126 | Batch  100/100 | Loss: 0.0737 | L1: 0.0577 | SSIM: 0.0768 | Color: 0.0450
+Epoch 126/200 | Loss: 0.0881 | L1: 0.0684 | LR: 1.66e-05 | Time: 722.2s
+  Epoch 127 | Batch   20/100 | Loss: 0.0860 | L1: 0.0620 | SSIM: 0.1283 | Color: 0.0558
+  Epoch 127 | Batch   40/100 | Loss: 0.0972 | L1: 0.0754 | SSIM: 0.1101 | Color: 0.0530
+  Epoch 127 | Batch   60/100 | Loss: 0.0958 | L1: 0.0732 | SSIM: 0.1203 | Color: 0.0532
+  Epoch 127 | Batch   80/100 | Loss: 0.1069 | L1: 0.0856 | SSIM: 0.1046 | Color: 0.0530
+  Epoch 127 | Batch  100/100 | Loss: 0.0974 | L1: 0.0738 | SSIM: 0.1252 | Color: 0.0689
+Epoch 127/200 | Loss: 0.0898 | L1: 0.0702 | LR: 1.62e-05 | Time: 478.9s
+  Epoch 128 | Batch   20/100 | Loss: 0.1065 | L1: 0.0776 | SSIM: 0.1473 | Color: 0.0607
+  Epoch 128 | Batch   40/100 | Loss: 0.0965 | L1: 0.0718 | SSIM: 0.1201 | Color: 0.0647
+  Epoch 128 | Batch   60/100 | Loss: 0.0907 | L1: 0.0679 | SSIM: 0.1191 | Color: 0.0566
+  Epoch 128 | Batch   80/100 | Loss: 0.0743 | L1: 0.0588 | SSIM: 0.0698 | Color: 0.0508
+  Epoch 128 | Batch  100/100 | Loss: 0.0842 | L1: 0.0667 | SSIM: 0.0857 | Color: 0.0448
+Epoch 128/200 | Loss: 0.0891 | L1: 0.0696 | LR: 1.58e-05 | Time: 332.8s
+  Epoch 129 | Batch   20/100 | Loss: 0.1023 | L1: 0.0820 | SSIM: 0.1024 | Color: 0.0698
+  Epoch 129 | Batch   40/100 | Loss: 0.1009 | L1: 0.0796 | SSIM: 0.1111 | Color: 0.0513
+  Epoch 129 | Batch   60/100 | Loss: 0.0647 | L1: 0.0507 | SSIM: 0.0590 | Color: 0.0437
+  Epoch 129 | Batch   80/100 | Loss: 0.1056 | L1: 0.0862 | SSIM: 0.1022 | Color: 0.0535
+  Epoch 129 | Batch  100/100 | Loss: 0.1103 | L1: 0.0863 | SSIM: 0.1284 | Color: 0.0574
+Epoch 129/200 | Loss: 0.0899 | L1: 0.0702 | LR: 1.54e-05 | Time: 367.4s
+  Epoch 130 | Batch   20/100 | Loss: 0.0959 | L1: 0.0707 | SSIM: 0.1212 | Color: 0.0688
+  Epoch 130 | Batch   40/100 | Loss: 0.0823 | L1: 0.0648 | SSIM: 0.0939 | Color: 0.0466
+  Epoch 130 | Batch   60/100 | Loss: 0.0960 | L1: 0.0739 | SSIM: 0.1291 | Color: 0.0412
+  Epoch 130 | Batch   80/100 | Loss: 0.0897 | L1: 0.0678 | SSIM: 0.1166 | Color: 0.0503
+  Epoch 130 | Batch  100/100 | Loss: 0.0898 | L1: 0.0671 | SSIM: 0.1175 | Color: 0.0491
+Epoch 130/200 | Loss: 0.0881 | L1: 0.0685 | LR: 1.50e-05 | Time: 365.9s
+  Val | Loss: 0.1022 | PSNR: 20.31 dB | SSIM: 0.8406
+  Epoch 131 | Batch   20/100 | Loss: 0.0741 | L1: 0.0570 | SSIM: 0.0891 | Color: 0.0432
+  Epoch 131 | Batch   40/100 | Loss: 0.1040 | L1: 0.0803 | SSIM: 0.1308 | Color: 0.0519
+  Epoch 131 | Batch   60/100 | Loss: 0.1046 | L1: 0.0763 | SSIM: 0.1656 | Color: 0.0656
+  Epoch 131 | Batch   80/100 | Loss: 0.0634 | L1: 0.0517 | SSIM: 0.0433 | Color: 0.0383
+  Epoch 131 | Batch  100/100 | Loss: 0.0715 | L1: 0.0522 | SSIM: 0.1082 | Color: 0.0421
+Epoch 131/200 | Loss: 0.0893 | L1: 0.0695 | LR: 1.47e-05 | Time: 366.1s
+  Epoch 132 | Batch   20/100 | Loss: 0.0671 | L1: 0.0511 | SSIM: 0.0773 | Color: 0.0435
+  Epoch 132 | Batch   40/100 | Loss: 0.0708 | L1: 0.0542 | SSIM: 0.0722 | Color: 0.0380
+  Epoch 132 | Batch   60/100 | Loss: 0.0781 | L1: 0.0594 | SSIM: 0.0888 | Color: 0.0532
+  Epoch 132 | Batch   80/100 | Loss: 0.0640 | L1: 0.0486 | SSIM: 0.0658 | Color: 0.0455
+  Epoch 132 | Batch  100/100 | Loss: 0.0993 | L1: 0.0776 | SSIM: 0.0960 | Color: 0.0716
+Epoch 132/200 | Loss: 0.0896 | L1: 0.0700 | LR: 1.43e-05 | Time: 365.5s
+  Epoch 133 | Batch   20/100 | Loss: 0.0975 | L1: 0.0758 | SSIM: 0.1161 | Color: 0.0479
+  Epoch 133 | Batch   40/100 | Loss: 0.0916 | L1: 0.0706 | SSIM: 0.1071 | Color: 0.0522
+  Epoch 133 | Batch   60/100 | Loss: 0.1043 | L1: 0.0818 | SSIM: 0.1349 | Color: 0.0499
+  Epoch 133 | Batch   80/100 | Loss: 0.0996 | L1: 0.0806 | SSIM: 0.1025 | Color: 0.0535
+  Epoch 133 | Batch  100/100 | Loss: 0.1144 | L1: 0.0919 | SSIM: 0.1210 | Color: 0.0677
+Epoch 133/200 | Loss: 0.0875 | L1: 0.0679 | LR: 1.39e-05 | Time: 367.3s
+  Epoch 134 | Batch   20/100 | Loss: 0.1286 | L1: 0.0994 | SSIM: 0.1492 | Color: 0.0803
+  Epoch 134 | Batch   40/100 | Loss: 0.1069 | L1: 0.0833 | SSIM: 0.1295 | Color: 0.0407
+  Epoch 134 | Batch   60/100 | Loss: 0.0898 | L1: 0.0709 | SSIM: 0.0903 | Color: 0.0478
+  Epoch 134 | Batch   80/100 | Loss: 0.0896 | L1: 0.0702 | SSIM: 0.1201 | Color: 0.0362
+  Epoch 134 | Batch  100/100 | Loss: 0.0732 | L1: 0.0573 | SSIM: 0.0915 | Color: 0.0336
+Epoch 134/200 | Loss: 0.0901 | L1: 0.0704 | LR: 1.35e-05 | Time: 364.8s
+  Epoch 135 | Batch   20/100 | Loss: 0.1847 | L1: 0.1539 | SSIM: 0.1733 | Color: 0.0746
+  Epoch 135 | Batch   40/100 | Loss: 0.0987 | L1: 0.0751 | SSIM: 0.1281 | Color: 0.0546
+  Epoch 135 | Batch   60/100 | Loss: 0.1029 | L1: 0.0821 | SSIM: 0.1135 | Color: 0.0612
+  Epoch 135 | Batch   80/100 | Loss: 0.0764 | L1: 0.0596 | SSIM: 0.0848 | Color: 0.0482
+  Epoch 135 | Batch  100/100 | Loss: 0.0972 | L1: 0.0805 | SSIM: 0.0727 | Color: 0.0559
+Epoch 135/200 | Loss: 0.0889 | L1: 0.0693 | LR: 1.32e-05 | Time: 365.7s
+  Val | Loss: 0.1015 | PSNR: 20.37 dB | SSIM: 0.8423
+  Epoch 136 | Batch   20/100 | Loss: 0.0865 | L1: 0.0708 | SSIM: 0.0797 | Color: 0.0506
+  Epoch 136 | Batch   40/100 | Loss: 0.1042 | L1: 0.0776 | SSIM: 0.1640 | Color: 0.0594
+  Epoch 136 | Batch   60/100 | Loss: 0.0813 | L1: 0.0643 | SSIM: 0.0808 | Color: 0.0435
+  Epoch 136 | Batch   80/100 | Loss: 0.1076 | L1: 0.0856 | SSIM: 0.1084 | Color: 0.0553
+  Epoch 136 | Batch  100/100 | Loss: 0.0864 | L1: 0.0689 | SSIM: 0.0878 | Color: 0.0417
+Epoch 136/200 | Loss: 0.0899 | L1: 0.0703 | LR: 1.28e-05 | Time: 365.6s
+  Epoch 137 | Batch   20/100 | Loss: 0.1108 | L1: 0.0859 | SSIM: 0.1382 | Color: 0.0567
+  Epoch 137 | Batch   40/100 | Loss: 0.0800 | L1: 0.0629 | SSIM: 0.0866 | Color: 0.0565
+  Epoch 137 | Batch   60/100 | Loss: 0.0802 | L1: 0.0638 | SSIM: 0.0738 | Color: 0.0438
+  Epoch 137 | Batch   80/100 | Loss: 0.0749 | L1: 0.0560 | SSIM: 0.0956 | Color: 0.0498
+  Epoch 137 | Batch  100/100 | Loss: 0.0890 | L1: 0.0696 | SSIM: 0.0998 | Color: 0.0460
+Epoch 137/200 | Loss: 0.0892 | L1: 0.0698 | LR: 1.25e-05 | Time: 364.8s
+  Epoch 138 | Batch   20/100 | Loss: 0.0695 | L1: 0.0503 | SSIM: 0.0897 | Color: 0.0520
+  Epoch 138 | Batch   40/100 | Loss: 0.0894 | L1: 0.0673 | SSIM: 0.0974 | Color: 0.0555
+  Epoch 138 | Batch   60/100 | Loss: 0.0981 | L1: 0.0751 | SSIM: 0.1244 | Color: 0.0551
+  Epoch 138 | Batch   80/100 | Loss: 0.1005 | L1: 0.0820 | SSIM: 0.0897 | Color: 0.0539
+  Epoch 138 | Batch  100/100 | Loss: 0.0825 | L1: 0.0610 | SSIM: 0.1115 | Color: 0.0524
+Epoch 138/200 | Loss: 0.0883 | L1: 0.0688 | LR: 1.21e-05 | Time: 366.5s
+  Epoch 139 | Batch   20/100 | Loss: 0.1003 | L1: 0.0767 | SSIM: 0.1356 | Color: 0.0482
+  Epoch 139 | Batch   40/100 | Loss: 0.0836 | L1: 0.0630 | SSIM: 0.1027 | Color: 0.0691
+  Epoch 139 | Batch   60/100 | Loss: 0.1214 | L1: 0.0959 | SSIM: 0.1231 | Color: 0.0753
+  Epoch 139 | Batch   80/100 | Loss: 0.0655 | L1: 0.0507 | SSIM: 0.0637 | Color: 0.0419
+  Epoch 139 | Batch  100/100 | Loss: 0.0895 | L1: 0.0698 | SSIM: 0.1072 | Color: 0.0477
+Epoch 139/200 | Loss: 0.0884 | L1: 0.0689 | LR: 1.18e-05 | Time: 452.7s
+  Epoch 140 | Batch   20/100 | Loss: 0.0960 | L1: 0.0752 | SSIM: 0.1007 | Color: 0.0562
+  Epoch 140 | Batch   40/100 | Loss: 0.0707 | L1: 0.0536 | SSIM: 0.0805 | Color: 0.0415
+  Epoch 140 | Batch   60/100 | Loss: 0.0912 | L1: 0.0685 | SSIM: 0.1194 | Color: 0.0579
+  Epoch 140 | Batch   80/100 | Loss: 0.0750 | L1: 0.0598 | SSIM: 0.0758 | Color: 0.0461
+  Epoch 140 | Batch  100/100 | Loss: 0.1330 | L1: 0.1100 | SSIM: 0.1327 | Color: 0.0652
+Epoch 140/200 | Loss: 0.0885 | L1: 0.0689 | LR: 1.14e-05 | Time: 385.0s
+  Val | Loss: 0.0997 | PSNR: 20.49 dB | SSIM: 0.8452
+  [BEST] New best model at epoch 140 (PSNR: 20.49 dB, SSIM: 0.8452)
+  Epoch 141 | Batch   20/100 | Loss: 0.0861 | L1: 0.0658 | SSIM: 0.1068 | Color: 0.0623
+  Epoch 141 | Batch   40/100 | Loss: 0.0585 | L1: 0.0446 | SSIM: 0.0713 | Color: 0.0315
+  Epoch 141 | Batch   60/100 | Loss: 0.0895 | L1: 0.0704 | SSIM: 0.1002 | Color: 0.0431
+  Epoch 141 | Batch   80/100 | Loss: 0.1114 | L1: 0.0873 | SSIM: 0.1382 | Color: 0.0440
+  Epoch 141 | Batch  100/100 | Loss: 0.0564 | L1: 0.0450 | SSIM: 0.0569 | Color: 0.0326
+Epoch 141/200 | Loss: 0.0896 | L1: 0.0699 | LR: 1.11e-05 | Time: 339.4s
+  Epoch 142 | Batch   20/100 | Loss: 0.0796 | L1: 0.0587 | SSIM: 0.1280 | Color: 0.0417
+  Epoch 142 | Batch   40/100 | Loss: 0.1041 | L1: 0.0817 | SSIM: 0.1189 | Color: 0.0513
+  Epoch 142 | Batch   60/100 | Loss: 0.0698 | L1: 0.0548 | SSIM: 0.0864 | Color: 0.0344
+  Epoch 142 | Batch   80/100 | Loss: 0.0656 | L1: 0.0514 | SSIM: 0.0575 | Color: 0.0486
+  Epoch 142 | Batch  100/100 | Loss: 0.0933 | L1: 0.0711 | SSIM: 0.1175 | Color: 0.0568
+Epoch 142/200 | Loss: 0.0867 | L1: 0.0675 | LR: 1.07e-05 | Time: 339.8s
+  Epoch 143 | Batch   20/100 | Loss: 0.0749 | L1: 0.0586 | SSIM: 0.0775 | Color: 0.0398
+  Epoch 143 | Batch   40/100 | Loss: 0.0570 | L1: 0.0439 | SSIM: 0.0629 | Color: 0.0387
+  Epoch 143 | Batch   60/100 | Loss: 0.1024 | L1: 0.0828 | SSIM: 0.1035 | Color: 0.0470
+  Epoch 143 | Batch   80/100 | Loss: 0.0691 | L1: 0.0524 | SSIM: 0.0736 | Color: 0.0549
+  Epoch 143 | Batch  100/100 | Loss: 0.1130 | L1: 0.0903 | SSIM: 0.1217 | Color: 0.0676
+Epoch 143/200 | Loss: 0.0865 | L1: 0.0673 | LR: 1.04e-05 | Time: 335.2s
+  Epoch 144 | Batch   20/100 | Loss: 0.0843 | L1: 0.0658 | SSIM: 0.0909 | Color: 0.0457
+  Epoch 144 | Batch   40/100 | Loss: 0.0793 | L1: 0.0582 | SSIM: 0.1008 | Color: 0.0452
+  Epoch 144 | Batch   60/100 | Loss: 0.0884 | L1: 0.0694 | SSIM: 0.1049 | Color: 0.0418
+  Epoch 144 | Batch   80/100 | Loss: 0.0946 | L1: 0.0755 | SSIM: 0.0959 | Color: 0.0504
+  Epoch 144 | Batch  100/100 | Loss: 0.1144 | L1: 0.0931 | SSIM: 0.1093 | Color: 0.0551
+Epoch 144/200 | Loss: 0.0858 | L1: 0.0667 | LR: 1.01e-05 | Time: 338.0s
+  Epoch 145 | Batch   20/100 | Loss: 0.0718 | L1: 0.0575 | SSIM: 0.0644 | Color: 0.0430
+  Epoch 145 | Batch   40/100 | Loss: 0.1070 | L1: 0.0849 | SSIM: 0.1197 | Color: 0.0599
+  Epoch 145 | Batch   60/100 | Loss: 0.0819 | L1: 0.0676 | SSIM: 0.0575 | Color: 0.0526
+  Epoch 145 | Batch   80/100 | Loss: 0.0821 | L1: 0.0637 | SSIM: 0.0939 | Color: 0.0500
+  Epoch 145 | Batch  100/100 | Loss: 0.1274 | L1: 0.0994 | SSIM: 0.1677 | Color: 0.0553
+Epoch 145/200 | Loss: 0.0880 | L1: 0.0686 | LR: 9.73e-06 | Time: 340.4s
+  Val | Loss: 0.0996 | PSNR: 20.57 dB | SSIM: 0.8445
+  [BEST] New best model at epoch 145 (PSNR: 20.57 dB, SSIM: 0.8445)
+  Epoch 146 | Batch   20/100 | Loss: 0.0793 | L1: 0.0596 | SSIM: 0.1088 | Color: 0.0386
+  Epoch 146 | Batch   40/100 | Loss: 0.0759 | L1: 0.0547 | SSIM: 0.1083 | Color: 0.0457
+  Epoch 146 | Batch   60/100 | Loss: 0.0969 | L1: 0.0774 | SSIM: 0.0896 | Color: 0.0641
+  Epoch 146 | Batch   80/100 | Loss: 0.0708 | L1: 0.0572 | SSIM: 0.0514 | Color: 0.0445
+  Epoch 146 | Batch  100/100 | Loss: 0.0942 | L1: 0.0731 | SSIM: 0.1022 | Color: 0.0545
+Epoch 146/200 | Loss: 0.0866 | L1: 0.0673 | LR: 9.40e-06 | Time: 336.4s
+  Epoch 147 | Batch   20/100 | Loss: 0.1021 | L1: 0.0827 | SSIM: 0.1064 | Color: 0.0493
+  Epoch 147 | Batch   40/100 | Loss: 0.1323 | L1: 0.1079 | SSIM: 0.1551 | Color: 0.0446
+  Epoch 147 | Batch   60/100 | Loss: 0.0890 | L1: 0.0666 | SSIM: 0.1177 | Color: 0.0559
+  Epoch 147 | Batch   80/100 | Loss: 0.0691 | L1: 0.0504 | SSIM: 0.0898 | Color: 0.0494
+  Epoch 147 | Batch  100/100 | Loss: 0.0832 | L1: 0.0622 | SSIM: 0.1210 | Color: 0.0514
+Epoch 147/200 | Loss: 0.0864 | L1: 0.0672 | LR: 9.08e-06 | Time: 339.5s
+  Epoch 148 | Batch   20/100 | Loss: 0.0764 | L1: 0.0589 | SSIM: 0.0920 | Color: 0.0514
+  Epoch 148 | Batch   40/100 | Loss: 0.0793 | L1: 0.0631 | SSIM: 0.0771 | Color: 0.0409
+  Epoch 148 | Batch   60/100 | Loss: 0.0950 | L1: 0.0718 | SSIM: 0.1221 | Color: 0.0765
+  Epoch 148 | Batch   80/100 | Loss: 0.1039 | L1: 0.0823 | SSIM: 0.1246 | Color: 0.0503
+  Epoch 148 | Batch  100/100 | Loss: 0.0535 | L1: 0.0421 | SSIM: 0.0486 | Color: 0.0303
+Epoch 148/200 | Loss: 0.0867 | L1: 0.0675 | LR: 8.77e-06 | Time: 339.5s
+  Epoch 149 | Batch   20/100 | Loss: 0.0842 | L1: 0.0643 | SSIM: 0.0923 | Color: 0.0449
+  Epoch 149 | Batch   40/100 | Loss: 0.1012 | L1: 0.0799 | SSIM: 0.1098 | Color: 0.0643
+  Epoch 149 | Batch   60/100 | Loss: 0.0804 | L1: 0.0654 | SSIM: 0.0712 | Color: 0.0464
+  Epoch 149 | Batch   80/100 | Loss: 0.1091 | L1: 0.0825 | SSIM: 0.1563 | Color: 0.0488
+  Epoch 149 | Batch  100/100 | Loss: 0.1032 | L1: 0.0740 | SSIM: 0.1511 | Color: 0.0711
+Epoch 149/200 | Loss: 0.0852 | L1: 0.0662 | LR: 8.46e-06 | Time: 339.8s
+  Epoch 150 | Batch   20/100 | Loss: 0.1042 | L1: 0.0839 | SSIM: 0.1092 | Color: 0.0547
+  Epoch 150 | Batch   40/100 | Loss: 0.0703 | L1: 0.0520 | SSIM: 0.0778 | Color: 0.0578
+  Epoch 150 | Batch   60/100 | Loss: 0.0890 | L1: 0.0715 | SSIM: 0.0864 | Color: 0.0420
+  Epoch 150 | Batch   80/100 | Loss: 0.0784 | L1: 0.0619 | SSIM: 0.0712 | Color: 0.0426
+  Epoch 150 | Batch  100/100 | Loss: 0.0724 | L1: 0.0586 | SSIM: 0.0712 | Color: 0.0356
+Epoch 150/200 | Loss: 0.0874 | L1: 0.0682 | LR: 8.15e-06 | Time: 340.3s
+  Val | Loss: 0.1000 | PSNR: 20.48 dB | SSIM: 0.8457
+  Epoch 151 | Batch   20/100 | Loss: 0.0944 | L1: 0.0762 | SSIM: 0.0846 | Color: 0.0527
+  Epoch 151 | Batch   40/100 | Loss: 0.0898 | L1: 0.0688 | SSIM: 0.0987 | Color: 0.0670
+  Epoch 151 | Batch   60/100 | Loss: 0.1015 | L1: 0.0797 | SSIM: 0.1071 | Color: 0.0560
+  Epoch 151 | Batch   80/100 | Loss: 0.1192 | L1: 0.0981 | SSIM: 0.1239 | Color: 0.0439
+  Epoch 151 | Batch  100/100 | Loss: 0.0911 | L1: 0.0708 | SSIM: 0.1060 | Color: 0.0554
+Epoch 151/200 | Loss: 0.0868 | L1: 0.0676 | LR: 7.85e-06 | Time: 316.9s
+  Epoch 152 | Batch   20/100 | Loss: 0.0785 | L1: 0.0602 | SSIM: 0.0937 | Color: 0.0455
+  Epoch 152 | Batch   40/100 | Loss: 0.0675 | L1: 0.0512 | SSIM: 0.0735 | Color: 0.0401
+  Epoch 152 | Batch   60/100 | Loss: 0.0825 | L1: 0.0615 | SSIM: 0.0901 | Color: 0.0663
+  Epoch 152 | Batch   80/100 | Loss: 0.0685 | L1: 0.0514 | SSIM: 0.0854 | Color: 0.0417
+  Epoch 152 | Batch  100/100 | Loss: 0.0772 | L1: 0.0594 | SSIM: 0.0936 | Color: 0.0452
+Epoch 152/200 | Loss: 0.0858 | L1: 0.0667 | LR: 7.55e-06 | Time: 255.1s
+  Epoch 153 | Batch   20/100 | Loss: 0.0601 | L1: 0.0460 | SSIM: 0.0613 | Color: 0.0432
+  Epoch 153 | Batch   40/100 | Loss: 0.0741 | L1: 0.0551 | SSIM: 0.0940 | Color: 0.0426

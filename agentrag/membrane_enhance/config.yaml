@@ -1,0 +1,46 @@
+# MembraneNet 水下图像增强训练配置
+# 轻量级UNet + Swin Transformer瓶颈 + 颜色物理先验调制
+
+data:
+  raw_dir: "UIEB_Dataset-main/UIEB Dataset/raw/UIEB_raw_reName"
+  reference_dir: "UIEB_Dataset-main/UIEB Dataset/reference/UIEB_reference_reName"
+  train_ratio: 0.90      # 801 train / 89 val
+  img_size: 256
+
+model:
+  name: "MembraneNet"
+  encoder_channels: [32, 64, 128, 256]
+  bottleneck_embed_dim: 256
+  bottleneck_heads: 4
+  bottleneck_window: 8
+  bottleneck_blocks: 2
+
+train:
+  batch_size: 8
+  epochs: 300
+  early_stop_patience: 50
+  num_workers: 4                    # 并行数据加载
+
+  optimizer: "AdamW"
+  lr: 5.0e-5
+  weight_decay: 1.0e-4
+
+  scheduler: "CosineAnnealingLR"
+  warmup_epochs: 10
+  T_max: 290                        # 300 - 10 warmup
+  eta_min: 1.0e-7
+
+  loss_weights:
+    l1: 1.0
+    ssim: 0.1
+    color_lab: 0.1
+    edge: 0.05
+
+  amp: false                         # SSIM在FP16下数值不稳定，关掉AMP
+  gradient_clip: 0.5
+
+logging:
+  save_dir: "membrane_enhance/weights"
+  log_interval: 20                  # 每N batch打印
+  val_interval: 5                   # 每N epoch验证
+  save_best: true

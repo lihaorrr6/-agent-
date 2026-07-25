@@ -1,0 +1,755 @@
+基于水下生物问答的 RAG 前后端应用
+可参考项目
+https://github.com/HKUDS/RAG-Anything?utm_source=chatgpt.com
+https://github.com/Annyfee/agent-craft/tree/main
+https://github.com/datawhalechina/all-in-rag
+一、多模态大模型免费获取：
+阿里云百炼：
+https://bailian.console.aliyun.com/cn-beijing?tab=costing-balance#/costing-balance/free-q
+uota
+OpenRouter、Qwen、deepseek等等
+二、数据集获取
+pdf（已提供）：
+《FIELD GUIDE TO THE OFFSHORE MARINE INVERTEBRATES OF SOUTH AFRICA》、
+《FIELD IDENTIFICATION GUIDE TO THE LIVING MARINE RESOURCES OF KENYA》
+pdf的每个页面的实体的分布图和描述字段可作为chunk。
+网络爬取参考：
+20 类包括：海星、海胆、海参、扇贝、水母、章鱼、鱿鱼、虾、蟹、龙虾、小丑鱼、海马、
+黄貂鱼、鲨鱼、海龟、珊瑚、海葵、蝠鲼、鳗鱼、海豚。
+Echinoderms (starfish, sea urchins, sea cucumbers), bivalves (scallops), cnidarians (jellyfish,
+corals, sea anemones), cephalopods (octopus, squid), crustaceans (shrimp, crabs, lobsters),
+fish (clownfish, seahorses, stingrays, sharks, moray eels, manta rays), reptiles (sea turtles), and
+mammals (dolphins).
+网络爬取字段上下文
+海洋生物网络图片
+三、项目需求：
+（1）多模态问答：
+（2）持久化验证：
+指代之前对话的水下生物实体
+（3）Mcp tools调用进行问答交互：
+（4）网络图的本地rag搜索信息：
+场景 4：图片 + 要书中图片 / PDF 证据
+用户问题：
+```text
+请识别这张图片里的生物，并从 Field Guide 中找出它的分类关系、PDF 页码证据和书中相
+关图片。
+```
+这是最适合展示系统复杂度的场景。
+LangGraph 流程：
+```text
+router: multimodal_qa
+source_selection:
+vlm_caption
+text_retriever
+image_retriever
+pdf_image_retriever
+multimodal_retriever
+pdf_retriever
+```
+MCP tools：
+```text
+search_species_text
+search_image_captions
+search_multimodal
+search_pdf_images
+raganything_graph_neighbors
+get_source_detail
+raganything_hybrid_search
+```
+四、模型流程
+总览：RAG持久化构建、langgraph设计、mcp tools设计
+（1）RAG存储构建：card、chunk、capture、向量化、lightrag、networkx
+LightRAG 建图的时候用 NetworkX 存图，NetworkX 把图存成 GraphML 文件。
+查图的时候，可以直接用 NetworkX 读 GraphML 文件做 BFS 遍历（快），
+也可以让 LightRAG 自己做混合检索（慢但更智能）。
+实体关系有哪些？如何抽取的？
+1.1 Book Native 关系（确定性规则抽取）
+关系抽取的核心是 book_native.py:615-658 的 _relation_triples()：
+for unit in units: # 遍历 409 个物种页单元
+taxon = unit.scientific_name or unit.title
+for rank in ("genus", "family", "order", "class", "phylum"):
+add(unit, taxon, "is_a", unit.taxonomy.get(rank, "")) # 逐级分类
+add(unit, taxon, "has_common_name", unit.common_name)
+add(unit, taxon, "has_feature", unit.distinguishing_features)
+add(unit, taxon, "distributed_in", unit.distribution)
+add(unit, taxon, "similar_to", unit.similar_species)
+add(unit, taxon, "described_in", f"{unit.source_file} page {unit.pdf_page}")
+for image in unit.image_records:
+add(unit, image["image_id"], "illustrates", taxon) # 图片 分类单元
+add(unit, image["image_id"], "belongs_to", unit.unit_id)
+这是 纯确定性规则，不经过 LLM。数据来源是 species_page_units.jsonl，这个 JSONL 是
+从 PDF 的目录结构、页面 span 和分类字段解析出来的。
+实测数据：
+Total: 6241 条 relation triples
+is_a: 2033 条 分类层级（种→属→科→目→纲→门）
+illustrates: 1091 条 图片→分类单元
+belongs_to: 1091 条 图片→物种页面
+has_feature: 409 条 物种→鉴别特征描述
+described_in: 409 条 物种→PDF 页码
+distributed_in: 407 条 物种→分布描述
+similar_to: 406 条 物种→相似物种
+has_common_name: 395 条 物种→英文俗名
+具体例子——海绵 Haliclona (Haliclona) anonyma：
+Haliclona (Haliclona) anonyma --[is_a]--> Haliclona (Haliclona) # 属
+Haliclona (Haliclona) anonyma --[is_a]--> Chalinidae # 科
+Haliclona (Haliclona) anonyma --[is_a]--> Haplosclerida # 目
+Haliclona (Haliclona) anonyma --[is_a]--> Demospongiae # 纲
+Haliclona (Haliclona) anonyma --[is_a]--> Porifera # 门
+Haliclona (Haliclona) anonyma --[has_common_name]--> Tubular fan sponge
+Haliclona (Haliclona) anonyma --[has_feature]-->
+"Upright stalked form with coalescent (fused) tubular branches that
+terminate in rounded ends with slightly raised conspicuous oscules..."
+Haliclona (Haliclona) anonyma --[distributed_in]-->
+"South African endemic. West and South Coasts of South Africa; 17-144 m depth."
+Haliclona (Haliclona) anonyma --[described_in]-->
+"Field-Guide-to-SA-Offshore-Marine-Invertebrates...pdf page 44"
+1.2 图片实体关系（PymuPDF 提取 + 规则标注）
+image_rag.py:476-508 在 build_pdf_image_assets() 中自动生成：
+relations.extend([
+{
+"source": entity_id, # "taxon:haliclona_haliclona_anonyma"
+"relation": "has_distribution_map"
+if image_role == DISTRIBUTION_ROLE
+else "depicted_by",
+"target": f"image:{image_id}",
+},
+{
+"source": f"image:{image_id}",
+"relation": "maps_distribution_of"
+if image_role == DISTRIBUTION_ROLE
+else "depicts",
+"target": entity_id,
+},
+{
+"source": f"image:{image_id}",
+"relation": "located_on_page",
+"target": f"page:{page_number}",
+},
+])
+实测数据（3273 条）：
+depicted_by: 686 taxon → image（分类单元被此图描绘）
+depicts: 686 image → taxon（此图描绘分类单元）
+has_distribution_map: 405 taxon → image（分类单元有此分布图）
+maps_distribution_of: 405 image → taxon（此图是某分类单元的分布图）
+located_on_page: 1091 image → page（图片位于第 N 页）
+具体例子——同一只海绵的 3 张图片：
+taxon:haliclona_haliclona_anonyma --[depicted_by]-->
+image:sa_taxon_halano_p0044_img_01
+image:sa_taxon_halano_p0044_img_01 --[depicts]--> taxon:haliclona_haliclona_anonyma
+image:sa_taxon_halano_p0044_img_01 --[located_on_page]--> page:44
+taxon:haliclona_haliclona_anonyma --[depicted_by]-->
+image:sa_taxon_halano_p0044_img_02
+image:sa_taxon_halano_p0044_img_02 --[depicts]--> taxon:haliclona_haliclona_anonyma
+image:sa_taxon_halano_p0044_img_02 --[located_on_page]--> page:44
+taxon:haliclona_haliclona_anonyma --[has_distribution_map]-->
+image:sa_taxon_halano_p0044_img_03
+image:sa_taxon_halano_p0044_img_03 --[maps_distribution_of]-->
+taxon:haliclona_haliclona_anonyma
+image:sa_taxon_halano_p0044_img_03 --[located_on_page]--> page:4
+Networfx 是用于确定的场景，lightrag 的混合检索用于开放性问题——比如"海绵的鉴别特
+征是什么？"——需要 LLM 理解语义、融合多个 chunk、生成连贯上下文。
+20种生物使用networkx
+LightRAG 三层存储结构
+LightRAG 的持久化存储可以分为三层：图谱层、向量层和 KV 层。三层分别负责保存实体
+关系结构、语义向量索引以及原始内容与属性映射。
+存
+储 底层实现 存储内容 查询方式 主要文件
+层
+图 NetworkX → 实体、关BFS 邻 居graph_chunk_entity_relation.graphml
+存
+储 底层实现 存储内容 查询方式 主要文件
+层
+谱 GraphML 系、实体之遍历、实体
+层 间的连接关系查询、
+结构 图匹配
+BGE-M3
+实体向量、
+向量化后
+向 关系向量、
+NanoVectorDB 进行余弦vdb_entities.json、vdb_chunks.json、
+量 文 本
+→ JSON 相 似 度
+层 chunk 向 vdb_relationships.json
+Top-K 检
+量
+索
+实体属性、
+关系属性、
+chunk 原
+KV 按 key 精
+JSON KV Store 文、文档状 kv_store_*.json
+层 确查找
+态、实体与
+chunk 的
+关联映射
+整体流程可以理解为：
+用户问题
+↓
+BGE-M3 向量化
+↓
+向量层检索相关实体 / 关系 / chunk
+↓
+图谱层扩展实体邻居和关系路径
+↓
+KV 层读取原文、属性和来源信息
+↓
+组合为 evidence
+↓
+交给 LLM 生成回答
+三层作用总结：
+图谱层：负责“实体之间有什么关系”
+向量层：负责“用户问题和哪些实体、关系、chunk 语义相似”
+KV 层：负责“根据检索到的 key 取回原文、属性和来源”
+因此，LightRAG 不是单纯的向量检索，而是：
+向量检索 + 图谱关系扩展 + 原文 KV 回填
+也就是一种图谱增强型 RAG 检索结构。
+组件 1：species_card — data_pipeline.py:608-626
+{
+"id": "card_starfish",
+"source_type": "species_card",
+"species_id": "starfish",
+"modality": "species_card",
+"content": "海星是一类常见的海洋棘皮动物，通常具有放射状身体结构...",
+"embedding_text": "Starfish 海星 Asteroidea 海星是一类常见的海洋棘皮动物...",
+"metadata": {
+"chunk_type": "species_card",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Starfish"
+}
+}
+→ 回答"海星是什么？"的总览卡片
+组件 2：species_text_chunk — data_pipeline.py:628+
+每个物种拆成 5-8 个 chunk，按 chunk_type 分类：
+overview → 总体介绍
+taxonomy → 分类学信息
+visual_features → 视觉特征
+habitat → 生活环境
+ecology_behavior → 生态行为
+similar_species → 相似物种区分
+image_recognition_tips → 图像识别提示
+→ 回答"海星有什么特征？/海星和海胆怎么区分？/海星生活在哪里？"
+组件 3 & 4：image_doc + multimodal_pair — data_pipeline.py:566-591
+multimodal_pair 把图片 caption 和 3 个关键文本 chunk（overview + visual_features +
+habitat）拼成 rag_context：
+pair = MultimodalPair(
+image_id=image["id"],
+text_ids=[overview_id, visual_features_id, habitat_id],
+rag_context="\n".join([overview, visual_features, habitat]),
+embedding_text=" ".join([image_embedding, overview, visual_features, habitat]),
+)
+→ 回答"上传的这张图是什么生物？"的核心组件
+组件 5 & 6：PDF chunk + PDF 图片 — book_native.py + image_rag.py
+PDF 结构化输出：
+species_page_units.jsonl → 每个物种页的完整结构（学名/特征/分布/图片位置）
+rag_chunks.jsonl → 可检索文本 chunk（带 PDF 页码）
+pdf_image_captions.jsonl → 每张图片的 caption + image_role + 页码
+图片角色自动分类 image_rag.py:106-116：
+if top < 250: return "distribution_map" # 页面顶部 → 分布图
+if left < 250: return "specimen_overview" # 页面左侧 → 全标本图
+else: return "specimen_detail" # 其他 → 细节图
+→ 回答"给我 Jasus lalandii 的分布图和 PDF 页码证据"
+（2）Langgraph：
+Nodes
+（3）Mcp：
+Tools
+（4） 任务实例设计：
+四层组织
+数据层
+PDF / 图片 / 文本
+↓
+结构化抽取：chunk、物种页、图片、关系三元组
+检索层
+Chroma：文本 / 图片 caption 向量检索
+LightRAG：PDF 图谱检索
+PDF Image Index：书中图片检索
+NetworkX / GraphML：实体关系查询
+工具层
+MCP Server 把检索能力包装成 tools：
+- search_species_text
+- search_pdf_images
+- get_source_detail
+- raganything_hybrid_search
+- raganything_graph_neighbors
+智能体层
+LangGraph 负责流程：
+session_init
+→ memory_load
+→ router
+→ source_selection
+→ react_tool_plan
+→ retrieval
+→ answer
+→ memory_save
+2. 在线问答总流程
+用户输入文本 / 图片 / PDF
+↓
+FastAPI / Streamlit 接收请求
+↓
+LangGraph 初始化 State
+↓
+Router 判断任务类型
+↓
+SourceSelection 选择工具
+↓
+RetrievalNode 调用 MCP tools / 本地 tools
+↓
+工具返回 evidence
+↓
+ContextNode 组织证据
+↓
+AnswerNode 调 LLM 生成回答
+↓
+MemorySave 保存会话、证据、trace
+3. RAG、LangGraph、MCP、Tools 的关系
+名称 作用 类比
+RAG 提供知识和证据 资料库
+LangGraph 控制问答流程 导演 / 流程图
+MCP 标准化工具调用协议 工具插座
+Tools 真正执行检索或操作 工具本体
+LLM 根据证据生成回答 写答案的人
+一句话：
+LangGraph 决定什么时候调用工具；
+MCP 负责怎么调用工具；
+Tool 负责真正查数据；
+RAG 提供可查的知识；
+LLM 根据查到的证据回答。
+五、项目代码文件总览
+## 1. 项目总览
+项目根目录：
+```text
+F:\rag\AquaBio-AgentRAG
+```
+项目做的事情：
+```text
+水下生物多模态 AgentRAG
+支持文本问答
+支持上传图片识别
+支持图文联合问答
+支持 PDF 图书证据检索
+支持 PDF 中抽取出来的生物图片、分布图、页码
+支持 LightRAG/NetworkX 图谱关系查询
+支持 LangGraph 多节点流程
+支持 MCP tools 调用
+支持多轮会话记忆持久化
+```
+一句话架构：
+```text
+前端 UI / CLI
+-> 后端服务 ChatService
+-> LangGraph 工作流
+-> 路由判断问题类型
+-> 自动选择检索工具
+-> RetrievalAgent 调 MCP tools / 本地向量库
+-> 汇总证据
+-> Qwen 生成回答
+-> 保存会话记忆和证据
+## 2. 项目目录解释
+### 2.1 根目录重要文件
+| 路径 | 作用 |
+|---|---|
+| `start_chat_assistant.cmd` | 启动本地聊天助手，通常会启动 FastAPI 后端和前端 UI |
+| `stop_chat_assistant.cmd` | 停止本地聊天助手相关进程 |
+| `mrag_cli.py` | 命令行问答入口，可以直接跑 LangGraph 工作流 |
+| `raganything_cli.py` | PDF / RAG-Anything / LightRAG 图谱与图片索引的命令行入口 |
+| `api_app.py` | FastAPI 应用入口包装 |
+| `mrag_app.py` | Streamlit/前端应用入口之一 |
+| `.env` | API key、模型、路径等运行配置 |
+| `requirements.txt` | Python 依赖 |
+| `docs/` | 项目说明、教学文档、技术设计文档 |
+| `data/` | 数据集、PDF、图片、向量库、RAG-Anything 持久化结果 |
+| `src/` | 主要源码 |
+### 2.2 `src/aquabio_mrag`
+这是当前 AgentRAG 主流程模块。
+| 文件 | 作用 |
+|---|---|
+| `workflow.py` | LangGraph 核心工作流，包含所有 node |
+| `retrieval_agent.py` | 检索 Agent，负责调 Chroma、本地 PDF、RAG-Anything MCP |
+| `mcp_client.py` | MCP stdio client，负责启动/连接 MCP Server 并调用 tool |
+| `mcp_server.py` | Chroma MCP Server，暴露文本、图片 caption、多模态、PDF chunk 等
+工具 |
+| `conversation.py` | 会话持久化，多轮对话记录保存 |
+| `vector_db.py` | Chroma 向量库封装 |
+| `data_pipeline.py` | 基础数据处理与入库 |
+| `pdf_pipeline.py` | 普通 PDF chunk 处理 |
+| `react_agent.py` | ReAct / 工具计划辅助逻辑 |
+| `models.py` | State、Route、Evidence 等数据结构 |
+| `config.py` | 路径和配置读取 |
+### 2.3 `src/aquabio_raganything`
+这是 PDF 图谱、PDF 图片、RAG-Anything/LightRAG 风格索引模块。
+| 文件 | 作用 |
+|---|---|
+| `book_native.py` | 把 PDF 图书转成确定性的章节、物种页、page unit、chunk |
+| `image_rag.py` | PDF 图片检索、角色识别，如 specimen、distribution_map |
+| `indexer.py` | RAG-Anything/LightRAG 索引相关流程 |
+| `inventory.py` | PDF 页扫描、候选页盘点 |
+| `manifest.py` | 索引清单、断点和状态记录 |
+| `query_adapter.py` | 查询适配层，提供 hybrid_search、graph_neighbors、source_detail 等
+|
+| `mcp_server.py` | RAG-Anything MCP Server，暴露 PDF 图谱和 PDF 图片工具 |
+| `storage_audit.py` | 持久化存储审计 |
+| `audit.py` | RAG-Anything 处理结果审计 |
+### 2.4 `src/aquabio_web`
+这是本地聊天助手后端和前端交互层。
+| 文件 | 作用 |
+|---|---|
+| `api.py` | FastAPI 路由 |
+| `service.py` | ChatService，连接前端请求和 LangGraph workflow |
+| `schemas.py` | API 请求/响应结构 |
+| `presentation.py` | 把 workflow state 转成前端展示格式 |
+| `store.py` | 前端会话/附件存储 |
+| `network_images.py` | 网络图片 fallback |
+| `web_knowledge.py` | 网络知识补充，如 Wikipedia |
+### 2.5 `src/aquabio`
+这是早期基础 RAG/模型调用模块，部分仍被复用。
+| 文件 | 作用 |
+|---|---|
+| `openrouter.py` | OpenRouter/OpenAI-compatible 调用 |
+| `gemini.py` | Gemini 视觉/文本调用 |
+| `pdf_ingest.py` | 早期 PDF 解析 |
+| `retriever.py` | 早期检索 |
+| `vector_store.py` | 早期向量库 |
+| `agent.py` | 早期 Agent 封装 |
+| `image_tools.py` | 图片工具 |
+---
+## 3. 数据和持久化位置
+### 3.1 原始 PDF
+```text
+data/mrag/pdfs/
+```
+重点 PDF：
+```text
+data/mrag/pdfs/Field-Guide-to-SA-Offshore-Marine-Invertebrates_web-full-version_comp
+ressed.pdf
+data/mrag/pdfs/FIELD IDENTIFICATION GUIDE TO THE LIVING.pdf
+```
+### 3.2 基础图片数据
+```text
+data/mrag/images/
+```
+这里是基础图片样例，例如 starfish、seahorse、manta ray 等。
+### 3.3 Chroma 向量库
+```text
+data/mrag/vector_db/
+```
+职责：
+```text
+基础物种文本
+基础图片 caption
+图文对
+普通 PDF chunks
+```
+### 3.4 RAG-Anything / LightRAG 风格持久化
+```text
+data/mrag/raganything/
+```
+典型子目录：
+```text
+book_native/
+sa_invertebrates/
+taxa.jsonl
+page_units.jsonl
+rag_chunks.jsonl
+graph_edges.jsonl
+image_assets.jsonl
+working/
+图谱、向量、状态、缓存等持久化文件
+extracted_assets/
+从 PDF 中提取出的图片资源
+manifests/
+索引进度和处理状态
+```
+### 3.5 会话记忆
+通常在：
+```text
+data/mrag/sessions/
+```
+职责：
+```text
+保存 session_id
+保存每一轮用户问题
+保存助手回答
+保存候选物种、图片信息、证据摘要
+用于下一轮理解“刚才那个生物”
+```
+---
+## 4. RAG 构建流程
+项目里有两套互补索引。
+### 4.1 Chroma 基础向量索引
+职责：
+```text
+快速语义检索
+查常见水下生物文本
+查图片 caption
+查图文对
+查普通 PDF chunk
+```
+流程：
+```text
+原始文本 / 图片 caption / PDF chunk
+-> 清洗
+-> 切分
+-> BGE-M3 embedding
+-> Chroma collection
+-> mrag_cli / workflow 检索
+```
+相关文件：
+```text
+src/aquabio_mrag/data_pipeline.py
+src/aquabio_mrag/pdf_pipeline.py
+src/aquabio_mrag/vector_db.py
+src/aquabio_mrag/retrieval_agent.py
+```
+### 4.2 RAG-Anything / PDF 图谱索引
+职责：
+```text
+处理 Field Guide 类 PDF
+定位物种页
+抽取物种页文本
+抽取 PDF 图片
+识别图片角色：物种例图、细节图、分布图
+构建实体与关系：species、taxon、image、page、document
+提供图谱邻居、source detail、PDF 图片检索
+```
+流程：
+```text
+PDF
+-> book-native 页面/物种页解析
+-> taxa.jsonl
+-> page_units.jsonl
+-> rag_chunks.jsonl
+-> image_assets.jsonl
+-> graph_edges.jsonl
+-> RAG-Anything MCP / query_adapter 查询
+```
+相关文件：
+```text
+raganything_cli.py
+src/aquabio_raganything/book_native.py
+src/aquabio_raganything/image_rag.py
+src/aquabio_raganything/query_adapter.py
+src/aquabio_raganything/mcp_server.py
+```
+常用构建命令：
+```cmd
+cd /d F:\rag\AquaBio-AgentRAG
+.\.venv\Scripts\python.exe raganything_cli.py book-native
+.\.venv\Scripts\python.exe raganything_cli.py image-assets
+.\.venv\Scripts\python.exe raganything_cli.py index-images
+.\.venv\Scripts\python.exe raganything_cli.py status
+```
+查询命令：
+```cmd
+.\.venv\Scripts\python.exe raganything_cli.py image-query --query "Jasus lalandii 分布图"
+--entity "Jasus lalandii"
+.\.venv\Scripts\python.exe raganything_cli.py neighbors --entity "Jasus lalandii"
+.\.venv\Scripts\python.exe raganything_cli.py query --mode hybrid --query "Jasus lalandii
+taxonomy image page evidence"
+```
+---
+## 5. 用户询问时的总调用链
+### 5.1 前端调用链
+```text
+浏览器 UI
+-> FastAPI
+-> src/aquabio_web/api.py
+-> src/aquabio_web/service.py / ChatService.chat()
+-> AquaBioMRAGWorkflow.invoke()
+-> LangGraph
+-> 返回 answer、evidence、trace、tool_calls
+-> presentation.py 转成前端消息
+```
+### 5.2 CLI 调用链
+```text
+mrag_cli.py ask
+-> MRAGPaths / MRAGSettings
+-> AquaBioMRAGWorkflow.invoke()
+-> LangGraph
+-> 输出 final_answer
+-> 如果 --json，输出完整 state
+```
+常用命令：
+```cmd
+.\.venv\Scripts\python.exe mrag_cli.py ask --session demo --query "海星有哪些外观特征？
+"
+.\.venv\Scripts\python.exe mrag_cli.py ask --session demo_json --query "海星有哪些外观特
+征？" --json
+.\.venv\Scripts\python.exe mrag_cli.py ask --session demo_mcp --query "海星有哪些外观特
+征？" --mcp-retrieval --json
+.\.venv\Scripts\python.exe mrag_cli.py ask --session demo_image --query "这是什么生物？
+" --image "data\mrag\images\starfish\img_starfish_001.jpg" --json
+```
+---
+## 6. LangGraph 节点名称、位置和功能
+核心文件：
+```text
+src/aquabio_mrag/workflow.py
+```
+关键节点：
+| 节点 | 代码位置 | 功能 |
+|---|---:|---|
+| `session_init_node` | `workflow.py:203` | 初始化 session_id、trace、运行状态 |
+| `memory_load_node` | `workflow.py:213` | 读取历史会话，用于多轮追问 |
+| `followup_resolver_node` | `workflow.py:244` | 解析“刚才那个”“它”等指代 |
+| `router_node` | `workflow.py:323` | 判断问题类型，如 text_qa、image_qa、pdf_qa |
+| `rewrite_node` | `workflow.py:398` | 改写查询，补充英文名、学名、检索词 |
+| `source_selection_node` | `workflow.py:427` | 根据任务类型选择抽象工具 |
+| `react_tool_plan_node` | `workflow.py:463` | 生成/确认工具执行计划 |
+| `clarification_node` | `workflow.py:506` | 信息不足时触发人工补充 |
+| `vision_node` | `workflow.py:542` | 调视觉模型分析上传图片，生成 caption 和候选物种 |
+| `retrieval_node` | `workflow.py:658` | 执行检索，调用 RetrievalAgent 和 MCP tools |
+| `rerank_node` | `workflow.py:1223` | 证据重排 |
+| `context_node` | `workflow.py:1245` | 构建给大模型的证据上下文 |
+| `answer_node` | `workflow.py:1287` | 调 Qwen 生成最终回答 |
+| `response_guard_node` | `workflow.py:1547` | 回答安全和格式守卫 |
+| `evaluation_node` | `workflow.py:1574` | 自动评估回答是否满足证据要求 |
+| `finalize_node` | `workflow.py:1703` | 汇总最终状态 |
+| `memory_save_node` | `workflow.py:1716` | 保存本轮对话和证据到会话记忆 |
+| `invoke` | `workflow.py:1976` | 外部调用入口 |
+### 6.1 LangGraph 主流程
+```text
+START
+-> session_init
+-> memory_load
+-> followup_resolver
+-> router
+-> rewrite
+-> source_selection
+-> react_tool_plan
+-> vision，可选
+-> retrieval_agent
+-> answer_agent
+-> retry，可选
+-> finalize
+-> memory_save
+-> END
+```
+### 6.2 retrieval 子图
+```text
+retrieve
+-> rerank
+-> build_context
+```
+对应：
+```text
+retrieval_node
+rerank_node
+context_node
+```
+### 6.3 answer 子图
+```text
+generate
+-> guard
+-> evaluate
+```
+对应：
+```text
+answer_node
+response_guard_node
+evaluation_node
+```
+---
+## 7. MCP Server 与 tools
+项目有两个 MCP Server。
+### 7.1 Chroma MCP Server
+文件：
+```text
+src/aquabio_mrag/mcp_server.py
+```
+作用：
+```text
+把 Chroma 向量库检索能力暴露成 MCP tools。
+```
+工具：
+| Tool | 代码位置 | 功能 |
+|---|---:|---|
+| `search_species_text` | `mcp_server.py:34` | 查物种文本、生活习性、外观特征 |
+| `search_image_captions` | `mcp_server.py:42` | 查图片 caption 和相似图片文本 |
+| `search_pdf_entity_images` | `mcp_server.py:50` | 查 PDF 实体图片，旧工具名 |
+| `get_entity_sample_images` | `mcp_server.py:60` | 按实体读取样例图，旧工具名 |
+| `search_multimodal` | `mcp_server.py:67` | 图文联合检索 |
+| `search_pdf` | `mcp_server.py:87` | 普通 PDF chunk 检索 |
+| `generate_image_caption` | `mcp_server.py:101` | 调视觉模型生成图片描述 |
+| `get_source_detail` | `mcp_server.py:111` | 按 doc_id 查 Chroma 文档详情 |
+### 7.2 RAG-Anything MCP Server
+文件：
+```text
+src/aquabio_raganything/mcp_server.py
+```
+作用：
+```text
+把 PDF 图谱、PDF 图片、页码、来源详情暴露成 MCP tools。
+```
+工具：
+| Tool | 代码位置 | 功能 |
+|---|---:|---|
+| `raganything_index_status` | `mcp_server.py:33` | 查看图谱/索引状态 |
+| `raganything_graph_neighbors` | `mcp_server.py:39` | 查实体邻居和分类关系 |
+| `raganything_hybrid_search` | `mcp_server.py:45` | LightRAG 风格 hybrid 检索 |
+| `raganything_image_search` | `mcp_server.py:53` | 查 PDF 图片，旧/兼容名 |
+| `search_pdf_images` | `mcp_server.py:61` | 查 PDF 图片，主流程推荐工具 |
+| `raganything_entity_images` | `mcp_server.py:69` | 按实体直接取 PDF 图片 |
+| `raganything_source_detail` | `mcp_server.py:76` | 查来源详情，旧/兼容名 |
+| `get_source_detail` | `mcp_server.py:84` | 查 PDF 页、图片、关系、来源详情 |
+---
+## 8. tools 会不会根据问题自动调用
+答案：会，但调用者是 LangGraph，不是 MCP Server 自己。
+### 8.1 正确理解
+```text
+用户问题
+-> router_node 判断任务类型
+-> source_selection_node 选择抽象工具
+-> react_tool_plan_node 确认执行计划
+-> retrieval_node 执行
+-> RetrievalAgent 判断调用本地检索还是 MCP
+-> MCPClient.call_tool_sync()
+-> 具体 MCP tool
+```
+### 8.2 举例：用户问 PDF 书中图片和页码
+用户问题：
+```text
+给我 Jasus lalandii 的书中图片、页码、分类关系和 PDF 证据。
+```
+自动流程：
+```text
+router_node
+-> pdf_qa
+source_selection_node
+-> pdf_retriever
+-> pdf_image_retriever
+-> image_retriever
+retrieval_node
+-> search_pdf_images
+-> raganything_graph_neighbors
+-> get_source_detail
+-> raganything_hybrid_search
+```
+真实 tool_calls 应该看到：
+```text
+mcp_tool_call:search_pdf_images status=success
+mcp_tool_call:raganything_graph_neighbors status=success
+mcp_tool_call:get_source_detail status=success
+mcp_tool_call:raganything_hybrid_search status=success
+```
+### 8.3 举例：用户只问普通知识
+用户问题：
+```text
+海星有哪些外观特征？
+```
+默认可能是：
+```text
+router_node
+-> text_qa
+source_selection_node
+-> text_retriever
+retrieval_node
+-> 本地 Chroma 检索
+```
+如果加 `--mcp-retrieval`：
+```cmd
+.\.venv\Scripts\python.exe mrag_cli.py ask --query "海星有哪些外观特征？" --mcp-retrieval
+--json
+```
+则 Chroma 文本检索也会通过 MCP：
+```text
+mcp_tool_call:search_species_text status=success
+```
+---
